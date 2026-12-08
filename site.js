@@ -22,7 +22,7 @@ function detectLang() {
   return 'en';
 }
 
-// T: { 언어: { title, desc, 칸이름: 문구 } } · 문구는 [data-i18n] 에, ?lang= 은 [data-lang-href] 링크에 붙임
+// T: { 언어: { title, desc, 칸이름: 문구 } } · 문구는 [data-i18n] 에
 function initLang(T) {
   var sel = document.getElementById('lang');
   function apply(lang) {
@@ -35,9 +35,6 @@ function initLang(T) {
     });
     document.querySelectorAll('[data-lang-file]').forEach(function (a) {
       a.href = a.dataset.langFile + lang + '.html';
-    });
-    document.querySelectorAll('[data-lang-href]').forEach(function (a) {
-      a.href = a.dataset.langHref + '?lang=' + lang;
     });
     sel.value = lang;
   }
