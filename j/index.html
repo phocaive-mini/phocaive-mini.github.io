@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>삐걱삐걱 모임 초대</title>
+<link rel="icon" href="../creakcreak/icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../creakcreak/base.css">
+<style>
+  /* 삐걱삐걱 초대 링크(https://phocaive.com/j/?c=코드) — 맑은 흰 바탕 + 레몬 노랑 포인트 한 방울 */
+  :root {
+    --point: #FFDE1A;
+    --text: #1C1C1A;
+    --sub: #6B6A66;
+    --bg: #FFFFFF;
+    --fill: #F7F7F5;
+    --line: #ECECE8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px; }
+
+  .top .wrap { display: flex; align-items: center; gap: 10px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; text-decoration: none; }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; }
+  .lang { margin-left: auto; position: relative; display: flex; align-items: center; }
+  .lang svg { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--sub); pointer-events: none; }
+  .lang select { appearance: none; -webkit-appearance: none; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--text); background: var(--fill); border: 1px solid var(--line); border-radius: 99px; padding: 7px 32px 7px 34px; cursor: pointer; }
+  .lang::after { content: ''; position: absolute; right: 14px; width: 6px; height: 6px; border-right: 1.5px solid var(--sub); border-bottom: 1.5px solid var(--sub); transform: rotate(45deg) translateY(-2px); pointer-events: none; }
+
+  main { padding: 24px 0 48px; }
+  h1 { font-size: var(--fs-2xl); line-height: 1.35; margin: 8px 0 20px; letter-spacing: -0.02em; font-weight: 800; }
+
+  /* 초대 코드 */
+  .code { background: var(--fill); border: 1px solid var(--line); border-radius: 18px; padding: 20px; text-align: center; margin-bottom: 28px; }
+  .code[hidden] { display: none; }
+  .code .k { font-size: var(--fs-sm); font-weight: 700; color: var(--sub); }
+  .code .v { font-size: 44px; font-weight: 800; letter-spacing: .14em; margin: 4px 0 14px; padding-left: .14em; font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
+  .copy { font: inherit; font-weight: 800; font-size: var(--fs-body); min-height: 48px; min-width: 140px; padding: 10px 24px; border: 0; border-radius: 12px; background: var(--point); color: var(--text); cursor: pointer; }
+  .copy:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+  /* 순서 */
+  ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 16px 16px 16px 60px; border: 1px solid var(--line); border-radius: 14px; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 16px; top: 16px; width: 28px; height: 28px; border-radius: 50%; background: var(--text); color: #fff; font-weight: 800; font-size: var(--fs-sm); display: grid; place-items: center; }
+  .steps .t { font-weight: 800; }
+  .steps .d { color: var(--sub); font-size: var(--fs-sm); margin-top: 2px; }
+  .steps b { color: var(--text); font-weight: 700; }
+  .stores { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .store { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 14px; border-radius: 12px; background: var(--text); color: #fff; text-decoration: none; font-weight: 700; font-size: var(--fs-sm); }
+  .store img { width: 20px; height: 20px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: var(--fs-sm); color: var(--sub); }
+  .flinks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 6px; }
+  .flinks a { text-decoration: none; color: var(--text); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../creakcreak/"><img src="../creakcreak/icon.png" alt=""><span data-i18n="name">삐걱삐걱</span></a>
+    <label class="lang" aria-label="Language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+      <select id="lang">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="zh-Hant">繁體中文</option>
+        <option value="es-419">Español</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1 data-i18n="heading">모임 초대장</h1>
+
+    <div class="code" id="codeBox" hidden>
+      <div class="k" data-i18n="codeLabel">초대 코드</div>
+      <div class="v" id="codeText"></div>
+      <button type="button" class="copy" id="copyBtn" data-i18n="copy">복사</button>
+      <div class="sr" id="copyStatus" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <div class="t" data-i18n="s1">앱 설치</div>
+        <div class="stores">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.phocaive.creakcreak" target="_blank" rel="noopener"><img src="../image_googleplay-store-240.png" alt="">Google Play</a>
+          <a class="store" href="https://apps.apple.com/app/id6841523501" target="_blank" rel="noopener"><img src="../image_appstore-240.png" alt="">App Store</a>
+        </div>
+      </li>
+      <li>
+        <div class="t" data-i18n="s2">로그인 → 「모임」 탭 → 「초대 코드 넣기」</div>
+        <div class="d" data-i18n="s2d">모임이 이미 있으면 「모임 만들기 / 참여」 안에</div>
+      </li>
+      <li>
+        <div class="t" data-i18n="s3">코드 6자리 입력 → 「확인」</div>
+      </li>
+    </ol>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a id="fTerms" href="../creakcreak/terms/ko.html" data-i18n="terms">이용약관</a>
+      <a id="fPrivacy" href="../creakcreak/privacy/ko.html" data-i18n="privacy">개인정보 처리방침</a>
+      <a href="mailto:phocaive@gmail.com">phocaive@gmail.com</a>
+    </div>
+    <div>© 2026 Phocaive</div>
+  </div>
+</footer>
+
+<script>
+// 문구 근거 = 앱 번역 파일(creak-creak/app/assets/translations/<lang>.json):
+// tab.group(「모임」 탭) · group.join_by_code(「초대 코드 넣기」) · group.create_or_join(「모임 만들기 / 참여」) · common.ok(「확인」)
+// · code.field_label · common.copy / common.copied · more.terms / more.privacy
+const LANGS = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es-419'];
+const T = {
+  ko: {
+    title: '삐걱삐걱 모임 초대', name: '삐걱삐걱', heading: '모임 초대장',
+    codeLabel: '초대 코드', copy: '복사', copied: '복사 완료',
+    s1: '앱 설치',
+    s2: '로그인 → 「모임」 탭 → 「초대 코드 넣기」',
+    s2d: '모임이 이미 있으면 「모임 만들기 / 참여」 안에',
+    s3: '코드 6자리 입력 → 「확인」',
+    terms: '이용약관', privacy: '개인정보 처리방침'
+  },
+  en: {
+    title: 'Creak Creak club invite', name: 'Creak Creak', heading: 'You’re invited to a club',
+    codeLabel: 'Invite code', copy: 'Copy', copied: 'Copied',
+    s1: 'Install the app',
+    s2: 'Log in → “Club” tab → “Enter invite code”',
+    s2d: 'Already in a club? It’s under “Create / join club”',
+    s3: 'Enter the 6-character code → “OK”',
+    terms: 'Terms of Service', privacy: 'Privacy Policy'
+  },
+  ja: {
+    title: 'Creak Creak サークル招待', name: 'Creak Creak', heading: 'サークルへの招待',
+    codeLabel: '招待コード', copy: 'コピー', copied: 'コピーしました',
+    s1: 'アプリをインストール',
+    s2: 'ログイン →「サークル」タブ →「招待コードを入力」',
+    s2d: 'すでにサークルがある場合は「サークルを作る / 参加」の中',
+    s3: '6桁のコードを入力 →「OK」',
+    terms: '利用規約', privacy: 'プライバシーポリシー'
+  },
+  'zh-Hans': {
+    title: 'Creak Creak 俱乐部邀请', name: 'Creak Creak', heading: '俱乐部邀请',
+    codeLabel: '邀请码', copy: '复制', copied: '已复制',
+    s1: '安装应用',
+    s2: '登录 →「俱乐部」标签 →「输入邀请码」',
+    s2d: '已加入俱乐部的话，在「创建 / 加入俱乐部」里',
+    s3: '输入 6 位邀请码 →「确定」',
+    terms: '服务条款', privacy: '隐私政策'
+  },
+  'zh-Hant': {
+    title: 'Creak Creak 社團邀請', name: 'Creak Creak', heading: '社團邀請',
+    codeLabel: '邀請碼', copy: '複製', copied: '已複製',
+    s1: '安裝 App',
+    s2: '登入 →「社團」分頁 →「輸入邀請碼」',
+    s2d: '已有社團的話，在「建立 / 加入社團」裡',
+    s3: '輸入 6 位數邀請碼 →「確定」',
+    terms: '服務條款', privacy: '隱私權政策'
+  },
+  'es-419': {
+    title: 'Invitación a un club de Creak Creak', name: 'Creak Creak', heading: 'Invitación a un club',
+    codeLabel: 'Código de invitación', copy: 'Copiar', copied: 'Copiado',
+    s1: 'Instala la app',
+    s2: 'Inicia sesión → pestaña «Club» → «Ingresar código de invitación»',
+    s2d: '¿Ya tienes club? Está en «Crear / unirme a un club»',
+    s3: 'Código de 6 caracteres → «Aceptar»',
+    terms: 'Términos de servicio', privacy: 'Política de privacidad'
+  }
+};
+
+// 초대 코드 = 앱과 같은 글자 집합(kInviteCodeAlphabet: 0 · O · 1 · I 없음) · 6자리(kInviteCodeLength). 아니면 코드 칸 숨김.
+const CODE_RE = /^[A-HJ-NP-Z2-9]{6}$/;
+function readCode() {
+  try {
+    const raw = new URLSearchParams(location.search).get('c');
+    if (!raw) return null;
+    const c = raw.trim().toUpperCase();
+    return CODE_RE.test(c) ? c : null;
+  } catch (e) { return null; }
+}
+const CODE = readCode();
+
+function detectLang() {
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) return q;
+  } catch (e) {}
+  try {
+    const saved = localStorage.getItem('creakcreak-lang');
+    if (LANGS.includes(saved)) return saved;
+  } catch (e) {}
+  const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for (const raw of prefs) {
+    const l = String(raw).toLowerCase();
+    if (l.startsWith('ko')) return 'ko';
+    if (l.startsWith('ja')) return 'ja';
+    if (l.startsWith('zh')) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans';
+    if (l.startsWith('es')) return 'es-419';
+    if (l.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+
+let cur = 'ko';
+function applyLang(lang) {
+  cur = lang;
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.getElementById('fTerms').href = '../creakcreak/terms/' + lang + '.html';
+  document.getElementById('fPrivacy').href = '../creakcreak/privacy/' + lang + '.html';
+  document.getElementById('lang').value = lang;
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function copied() {
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = T[cur].copied;
+  document.getElementById('copyStatus').textContent = T[cur].copied;
+  setTimeout(() => { btn.textContent = T[cur].copy; }, 2000);
+}
+
+if (CODE) {
+  document.getElementById('codeText').textContent = CODE;
+  document.getElementById('codeBox').hidden = false;
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(CODE).then(copied, () => { if (fallbackCopy(CODE)) copied(); });
+    } else if (fallbackCopy(CODE)) {
+      copied();
+    }
+  });
+}
+
+const sel = document.getElementById('lang');
+sel.addEventListener('change', () => {
+  try { localStorage.setItem('creakcreak-lang', sel.value); } catch (e) {}
+  applyLang(sel.value);
+});
+applyLang(detectLang());
+</script>
+</body>
+</html>
