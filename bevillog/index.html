@@ -148,6 +148,19 @@
     .phones .phone, .phones.three .phone { width: 200px; }
     .phones .phone.low, .phones.three .phone:nth-child(2), .phones.three .phone:nth-child(3) { margin-top: 0; }
   }
+
+  /* 다른 앱 바꾸기(12-19 현정 님 ② · 언어 선택 왼쪽 · 폰에선 아이콘만) */
+  .sw { position: relative; margin-left: auto; }
+  .sw + .lang { margin-left: 0; }
+  .sw > button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font: inherit; font-size: var(--fs-sm); font-weight: 600; color: inherit; background: rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.08); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+  .sw > button svg { width: 16px; height: 16px; flex: none; }
+  .sw .menu { display: none; position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: #fff; color: #1C1C1A; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.14); padding: 8px; z-index: 50; }
+  .sw.open .menu { display: block; }
+  .sw .menu a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: inherit; font-weight: 600; font-size: var(--fs-body); white-space: nowrap; }
+  .sw .menu a:hover, .sw .menu a[aria-current] { background: #F4F3F0; }
+  .sw .menu img, .sw .menu .home { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+  .sw .menu .home { display: grid; place-items: center; background: #EFEAFD; color: #6F63E8; font-weight: 800; }
+  @media (max-width: 560px) { .sw > button { padding: 6px 10px; } .sw > button span { display: none; } }
 </style>
 <link rel="canonical" href="https://phocaive.com/bevillog/">
 </head>
@@ -162,6 +175,14 @@
       <a href="#shows" data-i18n="navShows">관람기록</a>
       <a href="#armylog" data-i18n="navArmyLog">아미로그</a>
     </nav>
+    <div class="sw" id="appSwitch">
+      <button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span data-i18n="swApps">다른 앱</span></button>
+      <div class="menu">
+        <a href="../"><span class="home" aria-hidden="true">P</span><span data-i18n="swHome">Phocaive 홈</span></a>
+        <a href="../bevillog/" aria-current="page"><img src="../bevillog/icon.png" alt=""><span data-i18n="swBev">비빌로그</span></a>
+        <a href="../creakcreak/"><img src="../creakcreak/icon.png" alt=""><span data-i18n="swCk">삐걱삐걱</span></a>
+      </div>
+    </div>
     <label class="lang" aria-label="Language">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
       <select id="lang">
@@ -304,6 +325,7 @@
 const LANGS = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es-419'];
 const T = {
   ko: {
+    swApps: '다른 앱', swHome: 'Phocaive 홈', swBev: '비빌로그', swCk: '삐걱삐걱',
     title: '비빌로그 BeViLLOG',
     desc: '비빌로그(BeViLLOG) — 포카 · 방탄투어 · 공연 · 미디어·영화, 아미로서의 나의 기록을 한곳에.',
     navPhotocard: '포토카드', navTour: '방탄투어', navShows: '관람기록', navArmyLog: '아미로그', navCommunity: '비빌로그 기록',
@@ -327,6 +349,7 @@ const T = {
     unofficial: '비빌로그는 팬이 만든 비공식 앱입니다.'
   },
   en: {
+    swApps: 'Our apps', swHome: 'Phocaive home', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'BeViLLOG',
     desc: 'BeViLLOG — photocards, BTS Tour spots, shows, media and movies. Your life as ARMY, all in one place.',
     navPhotocard: 'Photocards', navTour: 'BTS Tour', navShows: 'Shows', navArmyLog: 'ARMY Log', navCommunity: 'BeViLLOG records',
@@ -350,6 +373,7 @@ const T = {
     unofficial: 'BeViLLOG is an unofficial, fan-made app.'
   },
   ja: {
+    swApps: 'ほかのアプリ', swHome: 'Phocaive ホーム', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'BeViLLOG',
     desc: 'BeViLLOG — トレカ・聖地巡礼・公演・映像。ARMYとしての私の記録をひとつに。',
     navPhotocard: 'トレカ', navTour: '聖地巡礼', navShows: '観覧記録', navArmyLog: 'ARMYログ', navCommunity: 'BeViLLOGの記録',
@@ -373,6 +397,7 @@ const T = {
     unofficial: 'BeViLLOGはファンが作った非公式アプリです。'
   },
   'zh-Hans': {
+    swApps: '其他应用', swHome: 'Phocaive 首页', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'BeViLLOG',
     desc: 'BeViLLOG —— 小卡 · 圣地巡礼 · 演出 · 综艺影像·电影，作为 ARMY 的我的记录，一站收藏。',
     navPhotocard: '小卡', navTour: '圣地巡礼', navShows: '观演记录', navArmyLog: 'ARMY Log', navCommunity: 'BeViLLOG 记录',
@@ -396,6 +421,7 @@ const T = {
     unofficial: 'BeViLLOG 是由粉丝制作的非官方应用。'
   },
   'zh-Hant': {
+    swApps: '其他應用程式', swHome: 'Phocaive 首頁', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'BeViLLOG',
     desc: 'BeViLLOG —— 小卡 · 聖地巡禮 · 演出 · 媒體·電影，身為 ARMY 的我的紀錄，一次收進來。',
     navPhotocard: '小卡', navTour: '聖地巡禮', navShows: '觀演紀錄', navArmyLog: 'ARMY Log', navCommunity: 'BeViLLOG 紀錄',
@@ -419,6 +445,7 @@ const T = {
     unofficial: 'BeViLLOG 是由粉絲製作的非官方應用程式。'
   },
   'es-419': {
+    swApps: 'Otras apps', swHome: 'Inicio de Phocaive', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'BeViLLOG',
     desc: 'BeViLLOG: photocards, Ruta BTS, conciertos, media y cine. Tu historia como ARMY en un solo lugar.',
     navPhotocard: 'Photocards', navTour: 'Ruta BTS', navShows: 'Funciones', navArmyLog: 'ARMY Log', navCommunity: 'Registros BeViLLOG',
@@ -486,6 +513,14 @@ sel.addEventListener('change', () => {
   try { localStorage.setItem('bevillog-lang', sel.value); } catch (e) {}
   applyLang(sel.value);
 });
+// 다른 앱 바꾸기 열기 · 닫기(바깥 누르기 · Esc)
+(() => {
+  const sw = document.getElementById('appSwitch'), b = sw.querySelector('button');
+  const set = o => { sw.classList.toggle('open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!sw.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!sw.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
 applyLang(detectLang());
 </script>
 </body>

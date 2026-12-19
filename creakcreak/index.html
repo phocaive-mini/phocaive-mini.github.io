@@ -129,6 +129,19 @@
     section { padding: 48px 0; }
     .row { flex-direction: column; gap: 2px; }
   }
+
+  /* 다른 앱 바꾸기(12-19 현정 님 ② · 언어 선택 왼쪽 · 폰에선 아이콘만) */
+  .sw { position: relative; margin-left: auto; }
+  .sw + .lang { margin-left: 0; }
+  .sw > button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font: inherit; font-size: var(--fs-sm); font-weight: 600; color: inherit; background: rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.08); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+  .sw > button svg { width: 16px; height: 16px; flex: none; }
+  .sw .menu { display: none; position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: #fff; color: #1C1C1A; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.14); padding: 8px; z-index: 50; }
+  .sw.open .menu { display: block; }
+  .sw .menu a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: inherit; font-weight: 600; font-size: var(--fs-body); white-space: nowrap; }
+  .sw .menu a:hover, .sw .menu a[aria-current] { background: #F4F3F0; }
+  .sw .menu img, .sw .menu .home { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+  .sw .menu .home { display: grid; place-items: center; background: #EFEAFD; color: #6F63E8; font-weight: 800; }
+  @media (max-width: 560px) { .sw > button { padding: 6px 10px; } .sw > button span { display: none; } }
 </style>
 <link rel="canonical" href="https://phocaive.com/creakcreak/">
 </head>
@@ -137,6 +150,14 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#"><img src="icon.png" alt=""><span data-i18n="name">삐걱삐걱</span></a>
+    <div class="sw" id="appSwitch">
+      <button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span data-i18n="swApps">다른 앱</span></button>
+      <div class="menu">
+        <a href="../"><span class="home" aria-hidden="true">P</span><span data-i18n="swHome">Phocaive 홈</span></a>
+        <a href="../bevillog/"><img src="../bevillog/icon.png" alt=""><span data-i18n="swBev">비빌로그</span></a>
+        <a href="../creakcreak/" aria-current="page"><img src="../creakcreak/icon.png" alt=""><span data-i18n="swCk">삐걱삐걱</span></a>
+      </div>
+    </div>
     <label class="lang" aria-label="Language">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
       <select id="lang">
@@ -249,6 +270,7 @@
 const LANGS = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es-419'];
 const T = {
   ko: {
+    swApps: '다른 앱', swHome: 'Phocaive 홈', swBev: '비빌로그', swCk: '삐걱삐걱',
     title: '삐걱삐걱 Creak Creak',
     desc: '삐걱삐걱(Creak Creak) — 체력에 자신 없어도 괜찮은 등산 기록 · 모임 앱. 김밥부터 정상, 하산 맛집까지 산행 하루를 기록.',
     name: '삐걱삐걱',
@@ -272,6 +294,7 @@ const T = {
     terms: '서비스 이용약관', privacy: '개인정보처리방침'
   },
   en: {
+    swApps: 'Our apps', swHome: 'Phocaive home', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'Creak Creak',
     desc: 'Creak Creak — a hiking diary and club app for the not-so-fit. Log the whole hiking day, from gimbap to the summit to post-hike eats.',
     name: 'Creak Creak',
@@ -290,6 +313,7 @@ const T = {
     terms: 'Terms of Service', privacy: 'Privacy Policy'
   },
   ja: {
+    swApps: 'ほかのアプリ', swHome: 'Phocaive ホーム', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'Creak Creak',
     desc: 'Creak Creak — 体力に自信がなくても大丈夫な登山日記・サークルアプリ。キンパから山頂、下山メシまで、登山の一日を記録。',
     name: 'Creak Creak',
@@ -308,6 +332,7 @@ const T = {
     terms: '利用規約', privacy: 'プライバシーポリシー'
   },
   'zh-Hans': {
+    swApps: '其他应用', swHome: 'Phocaive 首页', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'Creak Creak',
     desc: 'Creak Creak —— 对体力没自信也没关系的爬山日记 · 俱乐部应用。从紫菜包饭到山顶，再到下山美食，记录爬山的一天。',
     name: 'Creak Creak',
@@ -326,6 +351,7 @@ const T = {
     terms: '服务条款', privacy: '隐私政策'
   },
   'zh-Hant': {
+    swApps: '其他應用程式', swHome: 'Phocaive 首頁', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'Creak Creak',
     desc: 'Creak Creak —— 對體力沒自信也沒關係的爬山日記 · 社團 App。從飯捲到山頂，再到下山美食，記錄爬山的一天。',
     name: 'Creak Creak',
@@ -344,6 +370,7 @@ const T = {
     terms: '服務條款', privacy: '隱私權政策'
   },
   'es-419': {
+    swApps: 'Otras apps', swHome: 'Inicio de Phocaive', swBev: 'BeViLLOG', swCk: 'Creak Creak',
     title: 'Creak Creak',
     desc: 'Creak Creak: diario y club de caminata para quienes no se sienten tan en forma. Del gimbap a la cumbre y la comida al bajar, registra todo tu día.',
     name: 'Creak Creak',
@@ -406,6 +433,14 @@ sel.addEventListener('change', () => {
   try { localStorage.setItem('creakcreak-lang', sel.value); } catch (e) {}
   applyLang(sel.value);
 });
+// 다른 앱 바꾸기 열기 · 닫기(바깥 누르기 · Esc)
+(() => {
+  const sw = document.getElementById('appSwitch'), b = sw.querySelector('button');
+  const set = o => { sw.classList.toggle('open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!sw.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!sw.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
 applyLang(detectLang());
 </script>
 </body>
