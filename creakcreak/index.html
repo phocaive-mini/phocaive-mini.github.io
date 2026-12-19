@@ -48,6 +48,29 @@
   .store { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 22px; border-radius: 14px; background: var(--text); color: #fff; text-decoration: none; font-weight: 700; font-size: var(--fs-body); }
   .store img { width: 22px; height: 22px; }
 
+  /* 우리 이야기 (12-15) */
+  .story { max-width: 34em; margin: 0 auto; }
+  .story p { margin: 0 0 18px; font-size: var(--fs-lg); }
+  .story p:last-child { margin-bottom: 0; font-weight: 700; }
+  .story .quote { font-weight: 800; background: linear-gradient(transparent 62%, var(--point) 62%, var(--point) 92%, transparent 92%); }
+
+  /* 줄바꿈 (12-18 현정 님 「적절히 줄바꿈」) — 뜻 단위로만 끊김
+     br = 늘 끊음 · br.pc = 넓은 화면에서만 끊음(폰에선 이어 흐름) · .nb = 한 덩어리(가운데서 안 끊김) */
+  .nb { white-space: nowrap; }
+  .story p, .feat p { text-wrap: pretty; }
+  .hero .lead, .hero .lead2 { text-wrap: balance; }
+  html:lang(ja) .hero, html:lang(ja) .story, html:lang(ja) .feat { word-break: auto-phrase; }
+  @media (max-width: 660px) { br.pc { display: none; } }
+
+  /* 기능 구역 02~07 = 스토어 그림과 같은 제목 · 같은 화면 (12-15) */
+  .feat { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .feat.rev .ftext { order: 2; }
+  .feat .eyebrow { display: inline-block; font-size: var(--fs-xs); font-weight: 700; color: #fff; background: var(--text); border-radius: 99px; padding: 3px 12px; }
+  .feat h2 { text-align: left; margin: 12px 0 10px; }
+  .feat p { margin: 0; color: var(--sub); font-size: var(--fs-lg); }
+  .feat .shot { justify-self: center; width: 100%; max-width: 300px; }
+  .feat .shot img { width: 100%; height: auto; filter: drop-shadow(0 18px 32px rgba(0,0,0,.14)); }
+
   /* 특징 3가지 */
   section { padding: 64px 0; }
   .alt { background: var(--fill); }
@@ -63,6 +86,7 @@
   .row { display: flex; gap: 16px; align-items: baseline; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
   .row .k { flex: none; width: 5.5em; font-size: var(--fs-sm); font-weight: 700; color: var(--sub); }
   .row .v { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+  .row .v a, .flinks a { white-space: nowrap; }
   .row .v a { text-decoration: underline; text-decoration-color: var(--point); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
   footer { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size: var(--fs-sm); color: var(--sub); }
@@ -76,7 +100,12 @@
 
   @media (max-width: 760px) {
     .cards { grid-template-columns: 1fr; }
+    .feat { grid-template-columns: 1fr; gap: 24px; text-align: center; }
+    .feat.rev .ftext { order: 0; }
+    .feat h2 { text-align: center; }
+    .feat .shot { max-width: 260px; }
   }
+  @media (max-width: 430px) { .feat h2 { font-size: clamp(22px, 6.6vw, 28px); } }  /* 폰 폭에서 구역 제목이 한 낱말씩 떨어지지 않게(12-18) */
   @media (max-width: 560px) {
     .hero { padding: 48px 0 48px; }
     .hero .icon { width: 96px; height: 96px; border-radius: 22px; }
@@ -111,8 +140,8 @@
     <img class="icon" src="icon.png" alt="">
     <h1><span class="mark" data-i18n="name">삐걱삐걱</span></h1>
     <p class="en">Creak Creak</p>
-    <p class="lead" data-i18n="lead">느려도 괜찮은 등산 기록 · 모임</p>
-    <p class="lead2" data-i18n="lead2">김밥 먹고, 정상 찍고, 하산 맛집까지.<br>산행 하루를 친구들과 같이.</p>
+    <p class="lead" data-i18n="lead">무릎은 삐걱, 숨은 헉헉. 그래도 정상.</p>
+    <p class="lead2" data-i18n="lead2">느려도 괜찮은 등산 일기 · 모임</p>
     <div class="stores">
       <a class="store" href="https://play.google.com/store/apps/details?id=com.phocaive.creakcreak" target="_blank" rel="noopener"><img src="../image_googleplay-store-240.png" alt="">Google Play</a>
       <a class="store" href="https://apps.apple.com/app/id6841523501" target="_blank" rel="noopener"><img src="../image_appstore-240.png" alt="">App Store</a>
@@ -120,25 +149,52 @@
   </div>
 </div>
 
-<section class="alt">
+<section id="story" class="alt">
   <div class="wrap">
-    <div class="cards">
-      <div class="card">
-        <div class="eyebrow" data-i18n="f1e">그날 하루</div>
-        <h3 data-i18n="f1t">김밥 → 정상 → 하산 맛집</h3>
-        <p data-i18n="f1b">산행 하루를 순서대로 한 장에. 사진 · 한 줄 · 맛있던 메뉴까지.</p>
-      </div>
-      <div class="card">
-        <div class="eyebrow" data-i18n="f2e">함께 삐걱</div>
-        <h3 data-i18n="f2t">모임 친구들과 같이 기록</h3>
-        <p data-i18n="f2b">같은 날 같은 산은 한 산행으로. 「나도 갔어요」로 내 사진 더하기.</p>
-      </div>
-      <div class="card">
-        <div class="eyebrow" data-i18n="f3e">나홀로 삐걱</div>
-        <h3 data-i18n="f3t">혼자 가도 차곡차곡</h3>
-        <p data-i18n="f3b">모임 없이 내 산행만 모아 보기.</p>
-      </div>
-    </div>
+    <h2 data-i18n="storyTitle">우리 이야기</h2>
+    <div class="story" data-i18n="story"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap feat">
+    <div class="ftext"><span class="eyebrow" data-i18n="e02"></span><h2 data-i18n="t02"></h2><p data-i18n="b02"></p></div>
+    <div class="shot"><img data-shot="02_course" alt="" loading="lazy" width="600" height="1266"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap feat rev">
+    <div class="ftext"><span class="eyebrow" data-i18n="e03"></span><h2 data-i18n="t03"></h2><p data-i18n="b03"></p></div>
+    <div class="shot"><img data-shot="03_day" alt="" loading="lazy" width="600" height="1266"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap feat">
+    <div class="ftext"><span class="eyebrow" data-i18n="e04"></span><h2 data-i18n="t04"></h2><p data-i18n="b04"></p></div>
+    <div class="shot"><img data-shot="04_group" alt="" loading="lazy" width="600" height="1266"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap feat rev">
+    <div class="ftext"><span class="eyebrow" data-i18n="e05"></span><h2 data-i18n="t05"></h2><p data-i18n="b05"></p></div>
+    <div class="shot"><img data-shot="05_solo" alt="" loading="lazy" width="600" height="1266"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap feat">
+    <div class="ftext"><span class="eyebrow" data-i18n="e06"></span><h2 data-i18n="t06"></h2><p data-i18n="b06"></p></div>
+    <div class="shot"><img data-shot="06_stones" alt="" loading="lazy" width="600" height="1266"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap feat rev">
+    <div class="ftext"><span class="eyebrow" data-i18n="e07"></span><h2 data-i18n="t07"></h2><p data-i18n="b07"></p></div>
+    <div class="shot"><img data-shot="07_food" alt="" loading="lazy" width="600" height="1266"></div>
   </div>
 </section>
 
@@ -174,76 +230,111 @@ const T = {
     title: '삐걱삐걱 Creak Creak',
     desc: '삐걱삐걱(Creak Creak) — 체력에 자신 없어도 괜찮은 등산 기록 · 모임 앱. 김밥부터 정상, 하산 맛집까지 산행 하루를 기록.',
     name: '삐걱삐걱',
-    lead: '느려도 괜찮은 등산 기록 · 모임',
-    lead2: '김밥 먹고, 정상 찍고, 하산 맛집까지.<br>산행 하루를 친구들과 같이.',
-    f1e: '그날 하루', f1t: '김밥 → 정상 → 하산 맛집', f1b: '산행 하루를 순서대로 한 장에. 사진 · 한 줄 · 맛있던 메뉴까지.',
-    f2e: '함께 삐걱', f2t: '모임 친구들과 같이 기록', f2b: '같은 날 같은 산은 한 산행으로. 「나도 갔어요」로 내 사진 더하기.',
-    f3e: '나홀로 삐걱', f3t: '혼자 가도 차곡차곡', f3b: '모임 없이 내 산행만 모아 보기.',
+    lead: '무릎은 삐걱, 숨은 헉헉. 그래도 정상.',
+    lead2: '느려도 괜찮은 등산 일기 · 모임',
+    storyTitle: '우리 이야기',
+    story: '<p><span class="quote">“최애가 올라간 산, 우리도 가보자!”</span><br>호기롭게 떠난 첫 겨울 산행은 <span class="nb">대참사였습니다.</span></p>'
+      + '<p>한 명은 입구에서 <span class="nb">심박수 178을 찍고</span> <span class="nb">하산했고,</span><br>남은 둘은 아이젠도 없이 운동화로 <span class="nb">눈 쌓인 산을</span> 오르다<br class="pc"> <span class="nb">주변 등산객들의</span> <span class="nb">걱정 어린 잔소리를</span> <span class="nb">50번은 들었죠.</span></p>'
+      + '<p>우리 체력의 한계를 뼈저리게 깨달은 <span class="nb">그날 이후,</span><br class="pc"> <span class="nb">우리는 한양도성길과</span> <span class="nb">서울 둘레길부터</span> <span class="nb">다시 시작했습니다.</span><br>서울의 가장 낮은 산부터 높은 산까지 하나씩 <span class="nb">도장 깨기를</span> <span class="nb">이어온 지 벌써 4년.</span><br>이제 서울에서는 ‘북한산’ <span class="nb">딱 하나만을</span> <span class="nb">남겨두고 있습니다.</span></p>'
+      + '<p>산을 오르는 진짜 이유는 <span class="nb">거창하지 않아요.</span><br>정상에서 까먹는 <span class="nb">김밥 한 줄,</span><br class="pc"> 그리고 하산 후 맛집에서 들이켜는 시원한 <span class="nb">맥주 한 잔이니까요.</span></p>'
+      + '<p>무릎은 삐걱, 숨은 헉헉대도 <span class="nb">어찌저찌 정상!</span><br>우리 같은 전국의 ‘삐걱이’들과 <span class="nb">등산 기록을 남기고,</span><br class="pc"> <span class="nb">하산 맛집 정보를</span> <span class="nb">나누고 싶어</span> <span class="nb">직접 만든 앱.</span></p>'
+      + '<p>느려도 괜찮은 우리들의 <span class="nb">등산 일기 · 모임,</span> <span class="nb">삐걱삐걱입니다.</span></p>',
+    e02: '코스', t02: '전국 산과 둘레길이 한눈에<br>고르는 건 내 무릎 마음', b02: '다녀온 산은 정상석에 컬러가 입혀져요.',
+    e03: '그날 하루', t03: '김밥집부터 하산 맛집까지<br>하루의 산행을 일기처럼', b03: '그날의 날씨도 자동으로 채워져요.',
+    e04: '함께 삐걱', t04: '같이 삐걱대면 <span class="nb">덜 힘들어요</span> (아마도)', b04: '같은 날 오른 산, 다 같이 완성하는 모임 일기.',
+    e05: '나홀로 삐걱', t05: '혼자 삐걱대도 괜찮아요<br>나만의 기록은 차곡차곡', b05: '모임 없이도 조용히 쌓아가는 산행 일기.',
+    e06: '인증서', t06: '정상 찍으면 상장도 드려요', b06: '귀여운 인증서를 이미지로 저장해 자랑해 보세요.',
+    e07: '하산 맛집', t07: '등산의 완성은 하산 맛집!', b07: '산 근처 김밥집부터 단골집까지 함께 나눠요.',
     supportTitle: '문의', supportAppK: '앱에서', supportApp: '더보기 → 1:1 문의 · 제보',
     supportMailK: '메일', supportDocsK: '정책',
     terms: '서비스 이용약관', privacy: '개인정보처리방침'
   },
   en: {
     title: 'Creak Creak',
-    desc: 'Creak Creak — a hiking log and club app for the not-so-fit. Log the whole hiking day, from gimbap to the summit to post-hike eats.',
+    desc: 'Creak Creak — a hiking diary and club app for the not-so-fit. Log the whole hiking day, from gimbap to the summit to post-hike eats.',
     name: 'Creak Creak',
-    lead: 'Slow is fine. Hike logs and clubs',
-    lead2: 'Gimbap, the summit, then post-hike eats.<br>Your hiking day, logged with friends.',
-    f1e: 'That day', f1t: 'Gimbap → Summit → Post-hike eats', f1b: 'Your hiking day in order, on one page. Photos, a one-line note and the tasty dishes.',
-    f2e: 'Group hike', f2t: 'Log together with your club', f2b: 'Same mountain, same day: one hike. Add your photos with “I went too”.',
-    f3e: 'Solo hike', f3t: 'Going alone still counts', f3b: 'No club needed. All your hikes in one place.',
+    lead: 'Knees creak, lungs gasp.<br>Summit anyway.',
+    lead2: 'Diary & club for slow hikers',
+    storyTitle: 'Our story',
+    story: '<p><span class="quote">“Our bias climbed that mountain. Let\'s go too!”</span><br>Our bold first winter hike was a total disaster.</p><p>One of us hit a heart rate of 178 at the trailhead and turned back.<br>The other two climbed the snowy mountain in sneakers, <span class="nb">no crampons,</span> and got about fifty worried lectures from other hikers.</p><p>That day taught us exactly where our limits were,<br class="pc"> so we started over with the Seoul City Wall Trail and the Seoul Trail.<br>Four years of ticking off <span class="nb">Seoul\'s mountains</span> <span class="nb">one by one, lowest to highest.</span><br>Now only one is left in Seoul: Bukhansan.</p><p>Our real reason for hiking is nothing grand.<br>A roll of gimbap at the summit,<br class="pc"> and an ice-cold beer at a great food spot after the hike.</p><p>Knees creaking, lungs huffing, somehow, summit!<br>We built this app to log hikes and share <span class="nb">post-hike food spots</span><br class="pc"> with fellow “creakers” all over the country.</p><p>Creak Creak: a hiking diary & club <span class="nb">for all of us,</span> <span class="nb">where slow is fine.</span></p>',
+    e02: 'Trails', t02: 'Korea\'s mountains & trails<br>Your knees pick the route', b02: 'Mountains you\'ve climbed get their summit marker in color.',
+    e03: 'That day', t03: 'From gimbap shop to <span class="nb">post-hike eats</span><br>Your hiking day, <span class="nb">like a diary</span>', b03: 'The day\'s weather fills in automatically.',
+    e04: 'Group hike', t04: 'Creaking together <span class="nb">is easier</span><br>(probably)', b04: 'Same mountain, same day: a club diary you finish together.',
+    e05: 'Solo hike', t05: 'Creaking solo is fine too<br>Your log, hike by hike', b05: 'No club needed: a hiking diary you build quietly.',
+    e06: 'Certificate', t06: 'Hit the summit, <span class="nb">get a certificate</span>', b06: 'Save your cute certificate as an image and <span class="nb">show it off.</span>',
+    e07: 'Post-hike eats', t07: 'A hike isn\'t done<br>until the post-hike eats!', b07: 'Share your favorites, from gimbap shops near the mountain to your go-to spots.',
     supportTitle: 'Support', supportAppK: 'In the app', supportApp: 'More → Contact us',
     supportMailK: 'Email', supportDocsK: 'Policies',
     terms: 'Terms of Service', privacy: 'Privacy Policy'
   },
   ja: {
     title: 'Creak Creak',
-    desc: 'Creak Creak — 体力に自信がなくても大丈夫な登山記録・サークルアプリ。キンパから山頂、下山メシまで、登山の一日を記録。',
+    desc: 'Creak Creak — 体力に自信がなくても大丈夫な登山日記・サークルアプリ。キンパから山頂、下山メシまで、登山の一日を記録。',
     name: 'Creak Creak',
-    lead: 'ゆっくりでいい登山記録・サークル',
-    lead2: 'キンパを食べて、山頂に立って、下山メシまで。<br>登山の一日を仲間と一緒に。',
-    f1e: 'その日のこと', f1t: 'キンパ → 山頂 → 下山メシ', f1b: '登山の一日を順番に1ページで。写真・ひとこと・おいしかったメニューまで。',
-    f2e: 'みんなで登山', f2t: 'サークルの仲間と一緒に記録', f2b: '同じ日・同じ山はひとつの登山に。「私も行きました」で自分の写真を追加。',
-    f3e: 'ソロ登山', f3t: 'ひとりでもコツコツ', f3b: 'サークルなしで自分の登山だけをまとめて見る。',
+    lead: 'ひざはギシギシ、息はゼーゼー。<br>それでも山頂。',
+    lead2: 'ゆっくりでいい登山日記・サークル',
+    storyTitle: 'わたしたちの話',
+    story: '<p><span class="quote">「推しが登った山、わたしたちも行ってみよう！」</span><br>意気込んで出かけた初めての冬山は、大惨事でした。</p><p>ひとりは登山口で心拍数178を記録して下山。<br>残るふたりはアイゼンもなくスニーカーで雪山を登り、<br class="pc">まわりの登山客から心配まじりのお小言を50回は聞かされました。</p><p>体力の限界を思い知ったあの日から、<br class="pc">わたしたちは漢陽都城道と<span class="nb">ソウル・トゥレギル</span>から出直しました。<br>ソウルでいちばん低い山から高い山まで、<span class="nb">ひとつずつ</span><span class="nb">制覇して早4年。</span><br>ソウルで残るは「北漢山（プッカンサン）」ただひとつです。</p><p>山に登るほんとうの理由は、<span class="nb">大したことじゃありません。</span><br>山頂で食べるキンパ1本、<br class="pc">そして下山後のお店でぐいっと飲む冷たいビール1杯のためです。</p><p>ひざはギシギシ、息はゼーゼーでも、なんとか山頂！<br>全国の「ギシギシ仲間」と登山の記録を残して、<br class="pc">下山メシの情報をシェアしたくて、自分たちで作ったアプリです。</p><p>ゆっくりでいい、わたしたちの<span class="nb">登山日記・サークル。</span>Creak Creakです。</p>',
+    e02: 'コース', t02: '全国の山と<span class="nb">トレイルがひと目で</span><br>どこに行くかはひざ次第', b02: '登った山は、山頂標にカラーがつきます。',
+    e03: 'その日のこと', t03: 'キンパ屋から下山メシまで<br>登山の一日を日記のように', b03: 'その日の天気も自動で入ります。',
+    e04: 'みんなで登山', t04: 'みんなでギシギシなら<br>ちょっとラク（たぶん）', b04: '同じ日に登った山を、みんなで仕上げるサークル日記。',
+    e05: 'ソロ登山', t05: 'ひとりでギシギシでも大丈夫<br>自分の記録をコツコツと', b05: 'サークルなしでも、静かに積み重ねる登山日記。',
+    e06: '認定証', t06: '山頂に着いたら賞状もどうぞ', b06: 'かわいい認定証を画像で保存して、自慢してみて。',
+    e07: '下山メシ', t07: '登山の締めは下山メシ！', b07: '山の近くのキンパ屋から行きつけのお店まで、みんなでシェア。',
     supportTitle: 'お問い合わせ', supportAppK: 'アプリで', supportApp: 'その他 → お問い合わせ・情報提供',
     supportMailK: 'メール', supportDocsK: 'ポリシー',
     terms: '利用規約', privacy: 'プライバシーポリシー'
   },
   'zh-Hans': {
     title: 'Creak Creak',
-    desc: 'Creak Creak —— 体力一般也没关系的爬山记录 · 俱乐部应用。从紫菜包饭到山顶，再到下山美食，记录爬山的一天。',
+    desc: 'Creak Creak —— 对体力没自信也没关系的爬山日记 · 俱乐部应用。从紫菜包饭到山顶，再到下山美食，记录爬山的一天。',
     name: 'Creak Creak',
-    lead: '慢一点也没关系的爬山记录 · 俱乐部',
-    lead2: '吃紫菜包饭、登上山顶、下山吃美食。<br>和朋友一起记录爬山的一天。',
-    f1e: '那一天', f1t: '紫菜包饭 → 山顶 → 下山美食', f1b: '按顺序把爬山的一天放在一页。照片 · 一句话 · 好吃的菜。',
-    f2e: '结伴爬山', f2t: '和俱乐部朋友一起记录', f2b: '同一天同一座山，合成一次爬山。点「我也去了」加上我的照片。',
-    f3e: '独自爬山', f3t: '一个人也能慢慢攒', f3b: '不加俱乐部，也能只看自己的爬山记录。',
+    lead: '膝盖嘎吱响，气喘吁吁。照样登顶。',
+    lead2: '慢一点也没关系的爬山日记 · 俱乐部',
+    storyTitle: '我们的故事',
+    story: '<p><span class="quote">“本命爬过的山，我们也去爬吧！”</span><br>雄心勃勃出发的第一次冬季爬山，结果是<span class="nb">一场大灾难。</span></p><p>一个人在登山口心率飙到178，<span class="nb">直接下山了；</span><br>剩下两个人没带冰爪，穿着运动鞋爬雪山，<br class="pc">被<span class="nb">周围的登山客</span>担心地念叨了<span class="nb">不下50次。</span></p><p>那天之后，我们深刻认识到了自己<span class="nb">体力的极限</span>，<br class="pc"><span class="nb">于是</span>从汉阳都城城墙步道和<span class="nb">首尔环山步道</span><span class="nb">重新开始。</span><br>从首尔最矮的山到最高的山，<span class="nb">一座一座打卡</span>，<span class="nb">转眼已经4年。</span><br>如今在首尔，只剩下“北汉山”<span class="nb">这一座了。</span></p><p>爬山的真正理由并不宏大。<br>就是山顶上的一条紫菜包饭，<br class="pc">还有下山后在<span class="nb">美食店里</span>一口灌下的冰啤酒。</p><p>膝盖嘎吱响，气喘吁吁，总之<span class="nb">还是登顶了！</span><br>想和全国各地像我们一样的“嘎吱党”<span class="nb">一起记录爬山</span>、<br class="pc">分享下山美食，于是<span class="nb">亲手做了这个应用。</span></p><p>慢一点也没关系，我们的爬山日记 · 俱乐部，Creak Creak。</p>',
+    e02: '路线', t02: '全国的山和步道一目了然<br>去哪儿，膝盖说了算', b02: '去过的山，山顶石碑会变成彩色。',
+    e03: '那一天', t03: '从紫菜包饭店到下山美食<br>把爬山的一天写成日记', b03: '当天的天气也会自动填好。',
+    e04: '结伴爬山', t04: '一起嘎吱嘎吱就没那么累<br>（大概吧）', b04: '同一天爬的山，大家一起完成的<span class="nb">俱乐部日记。</span>',
+    e05: '独自爬山', t05: '一个人嘎吱嘎吱也没关系<br>自己的记录慢慢攒', b05: '不加俱乐部，也能安静地攒下爬山日记。',
+    e06: '证书', t06: '登顶了，还有奖状哦', b06: '把可爱的证书存成图片，炫耀一下吧。',
+    e07: '下山美食', t07: '爬山的完美收尾，<span class="nb">是下山美食！</span>', b07: '从山脚下的紫菜包饭店到常去的店，<span class="nb">一起分享。</span>',
     supportTitle: '联系我们', supportAppK: '在应用中', supportApp: '更多 → 联系我们·提供信息',
     supportMailK: '邮箱', supportDocsK: '政策',
     terms: '服务条款', privacy: '隐私政策'
   },
   'zh-Hant': {
     title: 'Creak Creak',
-    desc: 'Creak Creak —— 體力普通也沒關係的爬山紀錄 · 社團 App。從飯捲到山頂，再到下山美食，記錄爬山的一天。',
+    desc: 'Creak Creak —— 對體力沒自信也沒關係的爬山日記 · 社團 App。從飯捲到山頂，再到下山美食，記錄爬山的一天。',
     name: 'Creak Creak',
-    lead: '慢一點也沒關係的爬山紀錄 · 社團',
-    lead2: '吃飯捲、登上山頂、下山吃美食。<br>和朋友一起記錄爬山的一天。',
-    f1e: '那一天', f1t: '飯捲 → 山頂 → 下山美食', f1b: '依順序把爬山的一天放在一頁。照片 · 一句話 · 好吃的餐點。',
-    f2e: '一起爬山', f2t: '和社團朋友一起記錄', f2b: '同一天同一座山，合成一次爬山。點「我也有去」加上我的照片。',
-    f3e: '獨自爬山', f3t: '一個人也能慢慢累積', f3b: '不加社團，也能只看自己的爬山紀錄。',
+    lead: '膝蓋嘎吱響，喘到不行。照樣登頂。',
+    lead2: '慢一點也沒關係的爬山日記 · 社團',
+    storyTitle: '我們的故事',
+    story: '<p><span class="quote">「本命爬過的山，我們也去走一趟吧！」</span><br>意氣風發出發的第一次冬季爬山，結果根本是<span class="nb">一場大災難。</span></p><p>一個人在登山口心率飆到178，<span class="nb">直接下山；</span><br>剩下兩個人沒帶冰爪，穿著運動鞋爬雪山，<br class="pc">被<span class="nb">旁邊的山友</span>擔心地碎念了<span class="nb">不下50次。</span></p><p>那天之後，我們深刻體會到自己<span class="nb">體力的極限</span>，<br class="pc">於是從漢陽都城城牆步道和<span class="nb">首爾環山步道</span><span class="nb">重新開始。</span><br>從首爾最矮的山到最高的山，<span class="nb">一座一座打卡</span>，<span class="nb">轉眼已經4年。</span><br>現在在首爾，只剩下「北漢山」<span class="nb">這一座了。</span></p><p>爬山的真正理由一點也不偉大。<br>就是山頂上的一條飯捲，<br class="pc">還有下山後在餐廳裡<span class="nb">大口灌下</span>的冰涼啤酒。</p><p>膝蓋嘎吱響，喘到不行，總之<span class="nb">還是登頂了！</span><br>想和全國各地像我們一樣的「嘎吱族」<span class="nb">一起記錄爬山</span>、<br class="pc">分享下山美食，所以<span class="nb">親手做了這個 App。</span></p><p>慢一點也沒關係，我們的爬山日記 · 社團，Creak Creak。</p>',
+    e02: '路線', t02: '全國的山和步道一目了然<br>去哪裡，膝蓋說了算', b02: '去過的山，山頂石碑會變成彩色。',
+    e03: '那一天', t03: '從飯捲店到下山美食<br>把爬山的一天寫成日記', b03: '當天的天氣也會自動填好。',
+    e04: '一起爬山', t04: '一起嘎吱嘎吱就沒那麼累<br>（大概吧）', b04: '同一天爬的山，大家一起完成的<span class="nb">社團日記。</span>',
+    e05: '獨自爬山', t05: '一個人嘎吱嘎吱也沒關係<br>自己的紀錄慢慢累積', b05: '不加社團，也能安靜累積的爬山日記。',
+    e06: '證書', t06: '登頂了，還有獎狀喔', b06: '把可愛的證書存成圖片，炫耀一下吧。',
+    e07: '下山美食', t07: '爬山的完美句點，<span class="nb">是下山美食！</span>', b07: '從山腳下的飯捲店到常去的店，<span class="nb">一起分享。</span>',
     supportTitle: '聯絡我們', supportAppK: '在 App 中', supportApp: '更多 → 聯絡我們·提供資訊',
     supportMailK: '電子郵件', supportDocsK: '政策',
     terms: '服務條款', privacy: '隱私權政策'
   },
   'es-419': {
     title: 'Creak Creak',
-    desc: 'Creak Creak: app de registro de caminatas y clubes para quienes no se sienten tan en forma. Del gimbap a la cumbre y la comida tras la bajada.',
+    desc: 'Creak Creak: diario y club de caminata para quienes no se sienten tan en forma. Del gimbap a la cumbre y la comida al bajar, registra todo tu día.',
     name: 'Creak Creak',
-    lead: 'Sin prisa: registro de caminatas y clubes',
-    lead2: 'Gimbap, la cumbre y algo rico tras la bajada.<br>Tu día de caminata, registrado con amigos.',
-    f1e: 'Ese día', f1t: 'Gimbap → Cumbre → Tras la bajada', f1b: 'Tu día de caminata en orden, en una página. Fotos, una línea y lo que estaba rico.',
-    f2e: 'Caminata en grupo', f2t: 'Registro con tu club', f2b: 'Misma montaña, mismo día: una sola caminata. Suma tus fotos con «Yo también fui».',
-    f3e: 'Caminata en solitario', f3t: 'Solo o sola, también cuenta', f3b: 'Sin club: todas tus caminatas en un solo lugar.',
+    lead: 'Crujen las rodillas, falta el aire.<br>Igual, ¡cumbre!',
+    lead2: 'Diario y club de caminata, sin prisa',
+    storyTitle: 'Nuestra historia',
+    story: '<p><span class="quote">“¡La montaña que subió nuestro bias, <span class="nb">vamos a subirla también!”</span></span><br>Nuestra primera caminata de invierno, llena de entusiasmo, fue <span class="nb">un desastre total.</span></p><p>Una persona del grupo llegó a 178 pulsaciones <span class="nb">en la entrada</span> <span class="nb">y se regresó.</span><br>Las otras dos subieron la montaña nevada en zapatillas deportivas y sin crampones, y aguantaron al menos cincuenta regaños preocupados de otros excursionistas.</p><p>Ese día aprendimos a fondo dónde estaban nuestros límites, <span class="nb">así que</span> volvimos a empezar por la Muralla de Seúl (Hanyangdoseong) y el Seoul Trail.<br>Ya son cuatro años tachando una por una las montañas de Seúl, <span class="nb">de la más baja a la más alta.</span><br>Ahora en Seúl solo nos queda una: Bukhansan.</p><p>La verdadera razón para subir <span class="nb">no es nada grandiosa.</span><br>Un rollo de gimbap en la cumbre<br class="pc"> y una cerveza bien fría en un buen restaurante <span class="nb">después de bajar.</span></p><p>Crujen las rodillas, falta el aire… ¡pero de alguna forma, cumbre!<br>Hicimos esta app para registrar caminatas y compartir lugares para comer al bajar con quienes crujen como nosotros en todo el país.</p><p>Creak Creak: nuestro diario y club de caminata, <span class="nb">donde ir lento está bien.</span></p>',
+    e02: 'Rutas', t02: 'Montañas y senderos <span class="nb">de toda Corea</span><br>Tus rodillas deciden', b02: 'Las montañas que subiste pintan su hito de cumbre a color.',
+    e03: 'Ese día', t03: 'Del gimbap a <span class="nb">la comida al bajar</span><br>Tu día de montaña, <span class="nb">como un diario</span>', b03: 'El clima del día también se completa solo.',
+    e04: 'Caminata en grupo', t04: 'Crujir en grupo <span class="nb">cansa menos</span><br>(quizás)', b04: 'Misma montaña, mismo día: un diario de club que completan juntos.',
+    e05: 'Caminata en solitario', t05: 'Crujir a solas <span class="nb">también vale</span><br>Tu registro, <span class="nb">paso a paso</span>', b05: 'Sin club: un diario de caminatas que vas armando con calma.',
+    e06: 'Certificado', t06: 'Llega a la cumbre<br>y te damos un diploma', b06: 'Guarda tu certificado adorable como imagen y presúmelo.',
+    e07: 'Comida al bajar', t07: '¡La comida al bajar<br>completa la caminata!', b07: 'Desde locales de gimbap cerca de la montaña hasta tus lugares de siempre: compártelos.',
     supportTitle: 'Soporte', supportAppK: 'En la app', supportApp: 'Más → Contacto',
     supportMailK: 'Correo', supportDocsK: 'Políticas',
     terms: 'Términos del servicio', privacy: 'Política de privacidad'
@@ -278,9 +369,11 @@ function applyLang(lang) {
   document.querySelector('meta[name="description"]').setAttribute('content', t.desc);
   // 문구는 이 파일 안의 고정 값만 넣음(외부 입력 없음)
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    const v = t[el.dataset.i18n];
+    const v = t[el.dataset.i18n] ?? T.ko[el.dataset.i18n];
     if (v !== undefined) el.innerHTML = v;
   });
+  document.querySelectorAll('img[data-shot]').forEach(img => { img.src = 'shots/' + lang + '/' + img.dataset.shot + '.webp?v=20261218'; });
+  document.querySelectorAll('.feat').forEach(f => { const img = f.querySelector('img'), h = f.querySelector('h2'); if (img && h) img.alt = h.textContent; });
   ['lnkTerms', 'fTerms'].forEach(id => { document.getElementById(id).href = 'terms/' + lang + '.html'; });
   ['lnkPrivacy', 'fPrivacy'].forEach(id => { document.getElementById(id).href = 'privacy/' + lang + '.html'; });
   document.getElementById('lang').value = lang;
