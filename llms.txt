@@ -1,0 +1,22 @@
+# Phocaive (포카이브)
+
+> Phocaive is a small Korean indie app studio that makes mobile apps for keeping the things you love. Two apps, both free on Google Play and the App Store, in 6 languages (Korean, English, Japanese, Simplified Chinese, Traditional Chinese, Spanish).
+> 포카이브는 좋아하는 마음을 오래 남기는 앱을 만드는 개인 앱 스튜디오입니다.
+
+## Apps
+
+- [삐걱삐걱 Creak Creak — hiking app for beginners](https://phocaive.com/creakcreak/): A hiking diary and hiking club app for people who are not confident in their fitness (beginner hikers, "등린이"). Log a whole hiking day in Korea — pre-hike gimbap, summit stone (정상석) check-ins, mountain and trail (둘레길) courses, and post-hike food spots — and plan hikes with your club. Works with Samsung Health and Apple Health. Starting with Seoul and the capital area. 체력에 자신 없어도 괜찮은 등산 기록 · 등산 모임 앱.
+  - Android: https://play.google.com/store/apps/details?id=com.phocaive.creakcreak
+  - iOS: https://apps.apple.com/app/id6841523501
+- [비빌로그 BeViLLOG — record app for BTS ARMY](https://phocaive.com/bevillog/): A record-keeping app for BTS fans (ARMY): photocard collection, BTS tour spots and pilgrimage places, concert and show history, media and movies — your life as ARMY in one place. 아미를 위한 BTS 덕질 기록 앱(포카 · 방탄투어 성지순례 · 공연 관람 기록).
+  - Android: https://play.google.com/store/apps/details?id=com.phocaive
+  - iOS: https://apps.apple.com/app/id1624512192
+
+## Policies
+
+- [Creak Creak privacy policy](https://phocaive.com/creakcreak/privacy/en.html) · [terms](https://phocaive.com/creakcreak/terms/en.html)
+- [BeViLLOG privacy policy](https://phocaive.com/bevillog/privacy/en.html) · [terms](https://phocaive.com/bevillog/terms/en.html)
+
+## Contact
+
+- phocaive@gmail.com
