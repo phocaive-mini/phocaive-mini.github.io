@@ -20,3 +20,5 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://phocaive.com/sitemap.xml
+
+#DaumWebMasterTool:9bf7640e303db7131b8fdf81828d081d28e3806a31d6f4884c13e6a793a44c59:arGxi2t6C59i6ialfzgqEw==
