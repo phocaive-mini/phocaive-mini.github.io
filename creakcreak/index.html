@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-fixed-lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -144,6 +144,15 @@
   @media (max-width: 560px) { .sw > button { padding: 6px 10px; } .sw > button span { display: none; } }
 </style>
 <link rel="canonical" href="https://phocaive.com/creakcreak/">
+<!-- hreflang:start -->
+<link rel="alternate" hreflang="ko" href="https://phocaive.com/creakcreak/">
+<link rel="alternate" hreflang="en" href="https://phocaive.com/creakcreak/en/">
+<link rel="alternate" hreflang="ja" href="https://phocaive.com/creakcreak/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://phocaive.com/creakcreak/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://phocaive.com/creakcreak/zh-Hant/">
+<link rel="alternate" hreflang="es-419" href="https://phocaive.com/creakcreak/es-419/">
+<link rel="alternate" hreflang="x-default" href="https://phocaive.com/creakcreak/">
+<!-- hreflang:end -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="포카이브">
 <meta property="og:title" content="삐걱삐걱 - 초보 등산 기록·등산 모임 앱">
@@ -155,9 +164,12 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_LA">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="삐걱삐걱 Creak Creak">
-<meta name="twitter:description" content="Creak Creak — a hiking app for beginners and the not-so-fit. Hiking diary, hiking club, summit stone check-ins and post-hike eats in Korea: log the whole hiking day, from gimbap to the summit.">
+<meta name="twitter:title" content="삐걱삐걱 - 초보 등산 기록·등산 모임 앱">
+<meta name="twitter:description" content="삐걱삐걱(Creak Creak) — 체력에 자신 없는 초보 등산러(등린이)를 위한 등산 앱. 등산 기록 · 등산 모임 · 정상석 인증 · 하산 맛집까지, 김밥부터 정상까지 산행 하루를 기록.">
 <meta name="twitter:image" content="https://phocaive.com/creakcreak/og.png">
 <meta name="google-play-app" content="app-id=com.phocaive.creakcreak">
 <meta name="apple-itunes-app" content="app-id=6841523501">
@@ -257,7 +269,7 @@
     <label class="lang" aria-label="Language">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
       <select id="lang">
-        <option value="ko">한국어</option>
+        <option value="ko" selected>한국어</option>
         <option value="en">English</option>
         <option value="ja">日本語</option>
         <option value="zh-Hans">简体中文</option>
@@ -281,9 +293,9 @@
       </div>
     </div>
     <div class="hero-phones" aria-hidden="true">
-      <img class="p2" data-shot="02_course" alt="" width="600" height="1266">
-      <img class="p3" data-shot="07_food" alt="" width="600" height="1266">
-      <img class="p1" data-shot="04_group" alt="" width="600" height="1266">
+      <img class="p2" data-shot="02_course" alt="" width="600" height="1266" src="shots/ko/02_course.webp?v=20261218">
+      <img class="p3" data-shot="07_food" alt="" width="600" height="1266" src="shots/ko/07_food.webp?v=20261218">
+      <img class="p1" data-shot="04_group" alt="" width="600" height="1266" src="shots/ko/04_group.webp?v=20261218">
     </div>
   </div>
 </div>
@@ -291,49 +303,49 @@
 <section id="story" class="alt">
   <div class="wrap">
     <h2 data-i18n="storyTitle">우리 이야기</h2>
-    <div class="story" data-i18n="story"></div>
+    <div class="story" data-i18n="story"><p><span class="quote">“최애가 올라간 산, 우리도 가보자!”</span><br>호기롭게 떠난 첫 겨울 산행은 <span class="nb">대참사였습니다.</span></p><p>한 명은 입구에서 <span class="nb">심박수 178을 찍고</span> <span class="nb">하산했고,</span><br>남은 둘은 아이젠도 없이 운동화로 <span class="nb">눈 쌓인 산을</span> 오르다<br class="pc"> <span class="nb">주변 등산객들의</span> <span class="nb">걱정 어린 잔소리를</span> <span class="nb">50번은 들었죠.</span></p><p>우리 체력의 한계를 뼈저리게 깨달은 <span class="nb">그날 이후,</span><br class="pc"> <span class="nb">우리는 한양도성길과</span> <span class="nb">서울 둘레길부터</span> <span class="nb">다시 시작했습니다.</span><br>서울의 가장 낮은 산부터 높은 산까지 하나씩 <span class="nb">도장 깨기를</span> <span class="nb">이어온 지 벌써 4년.</span><br>이제 서울에서는 ‘북한산’ <span class="nb">딱 하나만을</span> <span class="nb">남겨두고 있습니다.</span></p><p>산을 오르는 진짜 이유는 <span class="nb">거창하지 않아요.</span><br>정상에서 까먹는 <span class="nb">김밥 한 줄,</span><br class="pc"> 그리고 하산 후 맛집에서 들이켜는 시원한 <span class="nb">맥주 한 잔이니까요.</span></p><p>무릎은 삐걱, 숨은 헉헉대도 <span class="nb">어찌저찌 정상!</span><br>우리 같은 전국의 ‘삐걱이’들과 <span class="nb">등산 기록을 남기고,</span><br class="pc"> <span class="nb">하산 맛집 정보를</span> <span class="nb">나누고 싶어</span> <span class="nb">직접 만든 앱.</span></p><p>느려도 괜찮은 우리들의 <span class="nb">등산 일기 · 모임,</span> <span class="nb">삐걱삐걱입니다.</span></p></div>
   </div>
 </section>
 
 <section>
   <div class="wrap feat">
-    <div class="ftext"><span class="eyebrow" data-i18n="e02"></span><h2 data-i18n="t02"></h2><p data-i18n="b02"></p></div>
-    <div class="shot"><img data-shot="02_course" alt="" loading="lazy" width="600" height="1266"></div>
+    <div class="ftext"><span class="eyebrow" data-i18n="e02">코스</span><h2 data-i18n="t02">전국 산과 둘레길이 한눈에<br>고르는 건 내 무릎 마음</h2><p data-i18n="b02">다녀온 산은 정상석에 컬러가 입혀져요.</p></div>
+    <div class="shot"><img data-shot="02_course" alt="삐걱삐걱 - 전국 산과 둘레길이 한눈에 고르는 건 내 무릎 마음" loading="lazy" width="600" height="1266" src="shots/ko/02_course.webp?v=20261218"></div>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap feat rev">
-    <div class="ftext"><span class="eyebrow" data-i18n="e03"></span><h2 data-i18n="t03"></h2><p data-i18n="b03"></p></div>
-    <div class="shot"><img data-shot="03_day" alt="" loading="lazy" width="600" height="1266"></div>
+    <div class="ftext"><span class="eyebrow" data-i18n="e03">그날 하루</span><h2 data-i18n="t03">김밥집부터 하산 맛집까지<br>하루의 산행을 일기처럼</h2><p data-i18n="b03">그날의 날씨도 자동으로 채워져요.</p></div>
+    <div class="shot"><img data-shot="03_day" alt="삐걱삐걱 - 김밥집부터 하산 맛집까지 하루의 산행을 일기처럼" loading="lazy" width="600" height="1266" src="shots/ko/03_day.webp?v=20261218"></div>
   </div>
 </section>
 
 <section>
   <div class="wrap feat">
-    <div class="ftext"><span class="eyebrow" data-i18n="e04"></span><h2 data-i18n="t04"></h2><p data-i18n="b04"></p></div>
-    <div class="shot"><img data-shot="04_group" alt="" loading="lazy" width="600" height="1266"></div>
+    <div class="ftext"><span class="eyebrow" data-i18n="e04">함께 삐걱</span><h2 data-i18n="t04">같이 삐걱대면 <span class="nb">덜 힘들어요</span> (아마도)</h2><p data-i18n="b04">같은 날 오른 산, 다 같이 완성하는 모임 일기.</p></div>
+    <div class="shot"><img data-shot="04_group" alt="삐걱삐걱 - 같이 삐걱대면 덜 힘들어요 (아마도)" loading="lazy" width="600" height="1266" src="shots/ko/04_group.webp?v=20261218"></div>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap feat rev">
-    <div class="ftext"><span class="eyebrow" data-i18n="e05"></span><h2 data-i18n="t05"></h2><p data-i18n="b05"></p></div>
-    <div class="shot"><img data-shot="05_solo" alt="" loading="lazy" width="600" height="1266"></div>
+    <div class="ftext"><span class="eyebrow" data-i18n="e05">나홀로 삐걱</span><h2 data-i18n="t05">혼자 삐걱대도 괜찮아요<br>나만의 기록은 차곡차곡</h2><p data-i18n="b05">모임 없이도 조용히 쌓아가는 산행 일기.</p></div>
+    <div class="shot"><img data-shot="05_solo" alt="삐걱삐걱 - 혼자 삐걱대도 괜찮아요 나만의 기록은 차곡차곡" loading="lazy" width="600" height="1266" src="shots/ko/05_solo.webp?v=20261218"></div>
   </div>
 </section>
 
 <section>
   <div class="wrap feat">
-    <div class="ftext"><span class="eyebrow" data-i18n="e06"></span><h2 data-i18n="t06"></h2><p data-i18n="b06"></p></div>
-    <div class="shot"><img data-shot="06_stones" alt="" loading="lazy" width="600" height="1266"></div>
+    <div class="ftext"><span class="eyebrow" data-i18n="e06">인증서</span><h2 data-i18n="t06">정상 찍으면 상장도 드려요</h2><p data-i18n="b06">고생한 나를 칭찬하는 인증서, 이미지로 저장해 자랑해 보세요.</p></div>
+    <div class="shot"><img data-shot="06_stones" alt="삐걱삐걱 - 정상 찍으면 상장도 드려요" loading="lazy" width="600" height="1266" src="shots/ko/06_stones.webp?v=20261218"></div>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap feat rev">
-    <div class="ftext"><span class="eyebrow" data-i18n="e07"></span><h2 data-i18n="t07"></h2><p data-i18n="b07"></p></div>
-    <div class="shot"><img data-shot="07_food" alt="" loading="lazy" width="600" height="1266"></div>
+    <div class="ftext"><span class="eyebrow" data-i18n="e07">하산 맛집</span><h2 data-i18n="t07">등산의 완성은 하산 맛집!</h2><p data-i18n="b07">산 근처 김밥집부터 단골집까지 함께 나눠요.</p></div>
+    <div class="shot"><img data-shot="07_food" alt="삐걱삐걱 - 등산의 완성은 하산 맛집!" loading="lazy" width="600" height="1266" src="shots/ko/07_food.webp?v=20261218"></div>
   </div>
 </section>
 
@@ -364,6 +376,12 @@
 // 문구는 앱 번역 파일(creak-creak/app/assets/translations/<lang>.json)의 말과 맞춤:
 // tab.more · inquiry.title(문의 경로) · more.terms · more.privacy · hike.day_title · hike.kimbap/after · hike.join · group.together_head_none · group.solo_title · join.like_note
 const LANGS = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es-419'];
+// 언어별 주소(12-20): 이 파일이 원본. /<언어>/ 페이지는 ~/Phocaive_dev/scripts/homepage_lang_pages.mjs 가 이 파일로 다시 만든다 — 언어별 페이지는 손으로 고치지 말 것
+const BASE_LANG = 'ko'; // 기본 주소에 고정된 언어(null = 방문자 언어 자동)
+const ROOT = document.documentElement.dataset.root || '';
+const FIXED = document.documentElement.dataset.fixedLang || '';
+// 옛 공유 링크(?lang=xx)는 언어별 주소로 보냄
+try { const q = new URLSearchParams(location.search).get('lang'); if (!ROOT && LANGS.includes(q) && q !== BASE_LANG) location.replace(q + '/'); } catch (e) {}
 const T = {
   ko: {
     swApps: '다른 앱', swHome: 'Phocaive 홈', swBev: '비빌로그', swCk: '삐걱삐걱',
@@ -383,7 +401,7 @@ const T = {
     e03: '그날 하루', t03: '김밥집부터 하산 맛집까지<br>하루의 산행을 일기처럼', b03: '그날의 날씨도 자동으로 채워져요.',
     e04: '함께 삐걱', t04: '같이 삐걱대면 <span class="nb">덜 힘들어요</span> (아마도)', b04: '같은 날 오른 산, 다 같이 완성하는 모임 일기.',
     e05: '나홀로 삐걱', t05: '혼자 삐걱대도 괜찮아요<br>나만의 기록은 차곡차곡', b05: '모임 없이도 조용히 쌓아가는 산행 일기.',
-    e06: '인증서', t06: '정상 찍으면 상장도 드려요', b06: '귀여운 인증서를 이미지로 저장해 자랑해 보세요.',
+    e06: '인증서', t06: '정상 찍으면 상장도 드려요', b06: '고생한 나를 칭찬하는 인증서, 이미지로 저장해 자랑해 보세요.',
     e07: '하산 맛집', t07: '등산의 완성은 하산 맛집!', b07: '산 근처 김밥집부터 단골집까지 함께 나눠요.',
     supportTitle: '문의', supportAppK: '앱에서', supportApp: '더보기 → 1:1 문의 · 제보',
     supportMailK: '메일', supportDocsK: '정책',
@@ -402,7 +420,7 @@ const T = {
     e03: 'That day', t03: 'From gimbap shop to <span class="nb">post-hike eats</span><br>Your hiking day, <span class="nb">like a diary</span>', b03: 'The day\'s weather fills in automatically.',
     e04: 'Group hike', t04: 'Creaking together <span class="nb">is easier</span><br>(probably)', b04: 'Same mountain, same day: a club diary you finish together.',
     e05: 'Solo hike', t05: 'Creaking solo is fine too<br>Your log, hike by hike', b05: 'No club needed: a hiking diary you build quietly.',
-    e06: 'Certificate', t06: 'Hit the summit, <span class="nb">get a certificate</span>', b06: 'Save your cute certificate as an image and <span class="nb">show it off.</span>',
+    e06: 'Certificate', t06: 'Hit the summit, <span class="nb">get a certificate</span>', b06: 'A certificate that praises you for the hard climb. <span class="nb">Save it as an image and show it off.</span>',
     e07: 'Post-hike eats', t07: 'A hike isn\'t done<br>until the post-hike eats!', b07: 'Share your favorites, from gimbap shops near the mountain to your go-to spots.',
     supportTitle: 'Support', supportAppK: 'In the app', supportApp: 'More → Contact us',
     supportMailK: 'Email', supportDocsK: 'Policies',
@@ -410,7 +428,7 @@ const T = {
   },
   ja: {
     swApps: 'ほかのアプリ', swHome: 'Phocaive ホーム', swBev: 'BeViLLOG', swCk: 'Creak Creak',
-    title: 'Creak Creak',
+    title: 'Creak Creak - 登山サークル',
     desc: 'Creak Creak — 体力に自信がなくても大丈夫な登山日記・サークルアプリ。キンパから山頂、下山メシまで、登山の一日を記録。',
     name: 'Creak Creak',
     lead: 'ひざはギシギシ、息はゼーゼー。<br>それでも山頂。',
@@ -421,7 +439,7 @@ const T = {
     e03: 'その日のこと', t03: 'キンパ屋から下山メシまで<br>登山の一日を日記のように', b03: 'その日の天気も自動で入ります。',
     e04: 'みんなで登山', t04: 'みんなでギシギシなら<br>ちょっとラク（たぶん）', b04: '同じ日に登った山を、みんなで仕上げるサークル日記。',
     e05: 'ソロ登山', t05: 'ひとりでギシギシでも大丈夫<br>自分の記録をコツコツと', b05: 'サークルなしでも、静かに積み重ねる登山日記。',
-    e06: '認定証', t06: '山頂に着いたら賞状もどうぞ', b06: 'かわいい認定証を画像で保存して、自慢してみて。',
+    e06: '認定証', t06: '山頂に着いたら賞状もどうぞ', b06: '頑張った自分をほめる認定証。画像で保存して、自慢してみてね。',
     e07: '下山メシ', t07: '登山の締めは下山メシ！', b07: '山の近くのキンパ屋から行きつけのお店まで、みんなでシェア。',
     supportTitle: 'お問い合わせ', supportAppK: 'アプリで', supportApp: 'その他 → お問い合わせ・情報提供',
     supportMailK: 'メール', supportDocsK: 'ポリシー',
@@ -429,7 +447,7 @@ const T = {
   },
   'zh-Hans': {
     swApps: '其他应用', swHome: 'Phocaive 首页', swBev: 'BeViLLOG', swCk: 'Creak Creak',
-    title: 'Creak Creak',
+    title: 'Creak Creak - 爬山俱乐部',
     desc: 'Creak Creak —— 对体力没自信也没关系的爬山日记 · 俱乐部应用。从紫菜包饭到山顶，再到下山美食，记录爬山的一天。',
     name: 'Creak Creak',
     lead: '膝盖嘎吱响，气喘吁吁。照样登顶。',
@@ -440,7 +458,7 @@ const T = {
     e03: '那一天', t03: '从紫菜包饭店到下山美食<br>把爬山的一天写成日记', b03: '当天的天气也会自动填好。',
     e04: '结伴爬山', t04: '一起嘎吱嘎吱就没那么累<br>（大概吧）', b04: '同一天爬的山，大家一起完成的<span class="nb">俱乐部日记。</span>',
     e05: '独自爬山', t05: '一个人嘎吱嘎吱也没关系<br>自己的记录慢慢攒', b05: '不加俱乐部，也能安静地攒下爬山日记。',
-    e06: '证书', t06: '登顶了，还有奖状哦', b06: '把可爱的证书存成图片，炫耀一下吧。',
+    e06: '证书', t06: '登顶了，还有奖状哦', b06: '夸夸辛苦爬上来的自己，这张证书可以存成图片，晒一晒哦。',
     e07: '下山美食', t07: '爬山的完美收尾，<span class="nb">是下山美食！</span>', b07: '从山脚下的紫菜包饭店到常去的店，<span class="nb">一起分享。</span>',
     supportTitle: '联系我们', supportAppK: '在应用中', supportApp: '更多 → 联系我们·提供信息',
     supportMailK: '邮箱', supportDocsK: '政策',
@@ -448,7 +466,7 @@ const T = {
   },
   'zh-Hant': {
     swApps: '其他應用程式', swHome: 'Phocaive 首頁', swBev: 'BeViLLOG', swCk: 'Creak Creak',
-    title: 'Creak Creak',
+    title: 'Creak Creak - 爬山社團',
     desc: 'Creak Creak —— 對體力沒自信也沒關係的爬山日記 · 社團 App。從飯捲到山頂，再到下山美食，記錄爬山的一天。',
     name: 'Creak Creak',
     lead: '膝蓋嘎吱響，喘到不行。照樣登頂。',
@@ -459,7 +477,7 @@ const T = {
     e03: '那一天', t03: '從飯捲店到下山美食<br>把爬山的一天寫成日記', b03: '當天的天氣也會自動填好。',
     e04: '一起爬山', t04: '一起嘎吱嘎吱就沒那麼累<br>（大概吧）', b04: '同一天爬的山，大家一起完成的<span class="nb">社團日記。</span>',
     e05: '獨自爬山', t05: '一個人嘎吱嘎吱也沒關係<br>自己的紀錄慢慢累積', b05: '不加社團，也能安靜累積的爬山日記。',
-    e06: '證書', t06: '登頂了，還有獎狀喔', b06: '把可愛的證書存成圖片，炫耀一下吧。',
+    e06: '證書', t06: '登頂了，還有獎狀喔', b06: '誇誇辛苦爬上來的自己，這張證書可以存成圖片，曬一曬喔。',
     e07: '下山美食', t07: '爬山的完美句點，<span class="nb">是下山美食！</span>', b07: '從山腳下的飯捲店到常去的店，<span class="nb">一起分享。</span>',
     supportTitle: '聯絡我們', supportAppK: '在 App 中', supportApp: '更多 → 聯絡我們·提供資訊',
     supportMailK: '電子郵件', supportDocsK: '政策',
@@ -467,7 +485,7 @@ const T = {
   },
   'es-419': {
     swApps: 'Otras apps', swHome: 'Inicio de Phocaive', swBev: 'BeViLLOG', swCk: 'Creak Creak',
-    title: 'Creak Creak',
+    title: 'Creak Creak - Club de caminata',
     desc: 'Creak Creak: diario y club de caminata para quienes no se sienten tan en forma. Del gimbap a la cumbre y la comida al bajar, registra todo tu día.',
     name: 'Creak Creak',
     lead: 'Crujen las rodillas, falta el aire.<br>Igual, ¡cumbre!',
@@ -478,7 +496,7 @@ const T = {
     e03: 'Ese día', t03: 'Del gimbap a <span class="nb">la comida al bajar</span><br>Tu día de montaña, <span class="nb">como un diario</span>', b03: 'El clima del día también se completa solo.',
     e04: 'Caminata en grupo', t04: 'Crujir en grupo <span class="nb">cansa menos</span><br>(quizás)', b04: 'Misma montaña, mismo día: un diario de club que completan juntos.',
     e05: 'Caminata en solitario', t05: 'Crujir a solas <span class="nb">también vale</span><br>Tu registro, <span class="nb">paso a paso</span>', b05: 'Sin club: un diario de caminatas que vas armando con calma.',
-    e06: 'Certificado', t06: 'Llega a la cumbre<br>y te damos un diploma', b06: 'Guarda tu certificado adorable como imagen y presúmelo.',
+    e06: 'Certificado', t06: 'Llega a la cumbre<br>y te damos un diploma', b06: 'Un certificado que celebra tu esfuerzo. Guárdalo como imagen y presúmelo.',
     e07: 'Comida al bajar', t07: '¡La comida al bajar<br>completa la caminata!', b07: 'Desde locales de gimbap cerca de la montaña hasta tus lugares de siempre: compártelos.',
     supportTitle: 'Soporte', supportAppK: 'En la app', supportApp: 'Más → Contacto',
     supportMailK: 'Correo', supportDocsK: 'Políticas',
@@ -487,6 +505,7 @@ const T = {
 };
 
 function detectLang() {
+  if (LANGS.includes(FIXED)) return FIXED;
   try {
     const q = new URLSearchParams(location.search).get('lang');
     if (LANGS.includes(q)) return q;
@@ -517,17 +536,24 @@ function applyLang(lang) {
     const v = t[el.dataset.i18n] ?? T.ko[el.dataset.i18n];
     if (v !== undefined) el.innerHTML = v;
   });
-  document.querySelectorAll('img[data-shot]').forEach(img => { img.src = 'shots/' + lang + '/' + img.dataset.shot + '.webp?v=20261218'; });
-  document.querySelectorAll('.feat').forEach(f => { const img = f.querySelector('img'), h = f.querySelector('h2'); if (img && h) img.alt = h.textContent; });
-  ['lnkTerms', 'fTerms'].forEach(id => { document.getElementById(id).href = 'terms/' + lang + '.html'; });
-  ['lnkPrivacy', 'fPrivacy'].forEach(id => { document.getElementById(id).href = 'privacy/' + lang + '.html'; });
+  document.querySelectorAll('img[data-shot]').forEach(img => { img.src = ROOT + 'shots/' + lang + '/' + img.dataset.shot + '.webp?v=20261218'; });
+  const seen = new Set();
+  document.querySelectorAll('img[data-shot]').forEach(img => {
+    if (img.closest('[aria-hidden="true"]')) return;
+    const sec = img.closest('section'), h = sec && sec.querySelector('h2');
+    if (seen.has(sec)) { img.alt = ''; return; }
+    seen.add(sec);
+    img.alt = t.name + (h ? ' - ' + h.innerText.replace(/\s+/g, ' ').trim() : '');
+  });
+  ['lnkTerms', 'fTerms'].forEach(id => { document.getElementById(id).href = ROOT + 'terms/' + lang + '.html'; });
+  ['lnkPrivacy', 'fPrivacy'].forEach(id => { document.getElementById(id).href = ROOT + 'privacy/' + lang + '.html'; });
   document.getElementById('lang').value = lang;
 }
 
 const sel = document.getElementById('lang');
 sel.addEventListener('change', () => {
   try { localStorage.setItem('creakcreak-lang', sel.value); } catch (e) {}
-  applyLang(sel.value);
+  location.href = (ROOT || './') + (sel.value === BASE_LANG ? '' : sel.value + '/');
 });
 // 다른 앱 바꾸기 열기 · 닫기(바깥 누르기 · Esc)
 (() => {

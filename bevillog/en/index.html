@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" data-fixed-lang="en" data-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeViLLOG - BTS ARMY Record App</title>
+<meta name="description" content="BeViLLOG — a record-keeping app for BTS ARMY. Photocard collection, BTS tour spots (pilgrimage), concert history, media and movies: your life as ARMY, all in one place.">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<style>
+  :root {
+    --primary: #8E54E9;
+    --secondary: #4776E6;
+    --text: #2B2730;
+    --sub: #6F6C73;
+    --bg: #FFFFFF;
+    --fill: #F6F3FB;
+    --line: #ECE8F2;
+    --card: #FFFFFF;
+    --chip: #F1E9FD;
+    --frame: #17141C;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --text: #EEEAF3; --sub: #ABA7B1; --bg: #141218; --fill: #1C1922; --line: #2C2834; --card: #211E28; --chip: #2E2440; --frame: #000; }
+  }
+  :root[data-theme="dark"] { --text: #EEEAF3; --sub: #ABA7B1; --bg: #141218; --fill: #1C1922; --line: #2C2834; --card: #211E28; --chip: #2E2440; --frame: #000; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* 상단 */
+  .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: var(--fs-lg); text-decoration: none; letter-spacing: -0.01em; }
+  .brand img { width: 34px; height: 34px; border-radius: 10px; }
+  .brand img.wm { width: auto; height: 20px; border-radius: 0; } /* 정식 글자 로고(아리 2026-11-13) */
+  .top nav { display: flex; gap: 22px; font-size: var(--fs-sm); margin-left: 8px; }
+  .top nav a { text-decoration: none; color: var(--sub); font-weight: 500; }
+  .top nav a:hover { color: var(--primary); }
+  .lang { margin-left: auto; position: relative; display: flex; align-items: center; }
+  .lang svg { position: absolute; left: 12px; width: 16px; height: 16px; color: var(--sub); pointer-events: none; }
+  .lang select { appearance: none; -webkit-appearance: none; font: inherit; font-size: var(--fs-sm); font-weight: 500; color: var(--text); background: var(--fill); border: 1px solid var(--line); border-radius: 99px; padding: 7px 32px 7px 34px; cursor: pointer; }
+  .lang::after { content: ''; position: absolute; right: 14px; width: 6px; height: 6px; border-right: 1.5px solid var(--sub); border-bottom: 1.5px solid var(--sub); transform: rotate(45deg) translateY(-2px); pointer-events: none; }
+
+  /* 히어로 */
+  .hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, #8E54E9 0%, #6F63E8 45%, #4776E6 100%); }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 85% 15%, rgba(255,255,255,.22), transparent 40%), radial-gradient(circle at 5% 95%, rgba(255,255,255,.14), transparent 35%); }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; padding-top: 72px; padding-bottom: 0; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.3); font-size: var(--fs-xs); font-weight: 500; }
+  .hero h1 { font-size: var(--fs-hero); line-height: 1.1; margin: 20px 0 6px; letter-spacing: -0.03em; font-weight: 800; }
+  html:not([lang="ko"]) .hero .en { display: none; }
+  .hero .en { font-size: var(--fs-xl); font-weight: 500; opacity: .85; margin: 0 0 22px; letter-spacing: .02em; }
+  /* 정식 글자 로고(아리 2026-11-13) — ko 는 '비빌로그' 아래 작게, 다른 언어는 제목 자리에 크게 */
+  .hero img.en { display: block; height: 26px; width: auto; opacity: 1; margin: 6px 0 22px; }
+  .hero .wm-big { display: none; height: 64px; width: auto; margin: 20px 0 26px; }
+  html:not([lang="ko"]) .hero h1 { display: none; }
+  html:not([lang="ko"]) .hero .wm-big { display: block; }
+  @media (max-width: 960px) { .hero img.en, .hero .wm-big { margin-left: auto; margin-right: auto; } } /* 좁은 화면은 히어로 가운데 정렬 */
+  @media (max-width: 760px) { .hero .wm-big { height: 44px; margin-top: 24px; margin-bottom: 28px; } .hero img.en { height: 20px; margin-top: 12px; margin-bottom: 28px; } }
+  .hero .lead { font-size: var(--fs-xl); font-weight: 700; margin: 0 0 8px; }
+  .hero .lead2 { font-size: var(--fs-lg); opacity: .9; margin: 0 0 32px; max-width: 30em; }
+  .stores { display: flex; gap: 12px; flex-wrap: wrap; padding-bottom: 72px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 14px; background: #fff; color: #2B2730; text-decoration: none; font-weight: 700; font-size: var(--fs-body); box-shadow: 0 10px 24px rgba(30,20,60,.2); transition: transform .15s; }
+  .store:hover { transform: translateY(-2px); }
+  .store img { width: 22px; height: 22px; }
+  .hero-phones { position: relative; height: 560px; align-self: end; }
+  .hero-phones .phone { position: absolute; bottom: -60px; }
+  .hero-phones .p1 { left: 50%; transform: translateX(-50%); width: 270px; z-index: 3; }
+  .hero-phones .p2 { left: 4%; width: 220px; bottom: -110px; transform: rotate(-6deg); z-index: 2; opacity: .96; }
+  .hero-phones .p3 { right: 4%; width: 220px; bottom: -110px; transform: rotate(6deg); z-index: 2; opacity: .96; }
+
+  /* 폰 프레임 */
+  .phone { border-radius: 34px; border: 7px solid var(--frame); background: var(--frame); overflow: hidden; box-shadow: 0 24px 48px rgba(40,20,80,.22); }
+  .phone img { width: 100%; height: auto; border-radius: 27px; aspect-ratio: 540 / 1159; object-fit: cover; background: #f2f0f5; }
+
+  /* 기능 섹션 */
+  section { padding: 104px 0; }
+  .alt { background: var(--fill); }
+  .feature { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+  .feature.rev .text { order: 2; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 800; font-size: var(--fs-xs); letter-spacing: .08em; }
+  .eyebrow .ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--chip); font-size: var(--fs-body); letter-spacing: 0; }
+  h2 { font-size: var(--fs-3xl); line-height: 1.3; margin: 14px 0 16px; letter-spacing: -0.02em; font-weight: 800; }
+  .text p { color: var(--sub); font-size: var(--fs-lg); margin: 0 0 24px; }
+  .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .points li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: var(--fs-body); }
+  .points li::before { content: ''; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--primary) url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-7" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>') center / 14px no-repeat; }
+  .phones { display: flex; gap: 20px; justify-content: center; align-items: flex-start; }
+  .phones .phone { width: 250px; flex: none; }
+  .phones .phone.low { margin-top: 56px; }
+  .phones.three .phone { width: 220px; }
+  .phones.three .phone:nth-child(2) { margin-top: 40px; }
+  .phones.three .phone:nth-child(3) { margin-top: 80px; }
+
+  /* 아미로그·커뮤니티: 가운데 정렬 */
+  .center { text-align: center; }
+  .center .text p { max-width: 34em; margin-left: auto; margin-right: auto; }
+  .center .phones { margin-top: 48px; }
+  .brandband { background: linear-gradient(135deg, #8E54E9, #4776E6); color: #fff; }
+  .brandband .eyebrow { color: #fff; }
+  .brandband .eyebrow .ico { background: rgba(255,255,255,.2); }
+  .brandband .text p { color: rgba(255,255,255,.88); }
+  .brandband .phone { --frame: #1d1530; box-shadow: 0 24px 48px rgba(10,5,40,.35); }
+
+  footer { border-top: 1px solid var(--line); padding: 44px 0 56px; font-size: var(--fs-sm); color: var(--sub); }
+  footer .wrap { display: flex; flex-direction: column; gap: 14px; }
+  .flinks { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .flinks a { text-decoration: none; color: var(--text); font-weight: 500; }
+  .flinks a:hover { color: var(--primary); }
+  .flinks a.strong { font-weight: 800; }
+  .flinks a.ic { display: inline-flex; align-items: center; gap: 6px; }
+  .flinks a.ic svg { width: 18px; height: 18px; flex: none; }
+  .fbrand { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--text); font-size: var(--fs-body); }
+  .fbrand img { width: 24px; height: 24px; border-radius: 7px; }
+  .fbrand img.wm { width: auto; height: 14px; border-radius: 0; }
+
+  @media (max-width: 960px) {
+    .top nav { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; text-align: center; padding-top: 56px; }
+    .hero .stores { justify-content: center; padding-bottom: 8px; }
+    .hero .lead2 { margin-left: auto; margin-right: auto; }
+    .hero-phones { height: 440px; }
+    .hero-phones .p1 { width: 220px; bottom: -40px; }
+    .hero-phones .p2, .hero-phones .p3 { width: 180px; bottom: -90px; }
+    .feature, .feature.rev { grid-template-columns: 1fr; gap: 40px; }
+    .feature.rev .text { order: 0; }
+    .phones { overflow-x: auto; justify-content: flex-start; scroll-snap-type: x mandatory; padding: 4px 16px 24px; margin: 0 -16px; }
+    .phones .phone { scroll-snap-align: center; }
+    .phones::-webkit-scrollbar { display: none; }
+    .center .phones { justify-content: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .top .wrap { gap: 12px; }
+    .brand span, .brand img.wm { display: none; } /* 좁은 화면 머리줄은 아이콘만(원래 규칙) — 글자 로고는 아래 큰 제목에 */
+    .store { flex: 1 1 140px; justify-content: center; }
+    .hero-phones { height: 380px; }
+    .hero-phones .p1 { width: 190px; }
+    .hero-phones .p2, .hero-phones .p3 { width: 150px; }
+    .hero-phones .p2 { left: -2%; } .hero-phones .p3 { right: -2%; }
+    section { padding: 72px 0; }
+    .phones .phone, .phones.three .phone { width: 200px; }
+    .phones .phone.low, .phones.three .phone:nth-child(2), .phones.three .phone:nth-child(3) { margin-top: 0; }
+  }
+
+  /* 다른 앱 바꾸기(12-19 현정 님 ② · 언어 선택 왼쪽 · 폰에선 아이콘만) */
+  .sw { position: relative; margin-left: auto; }
+  .sw + .lang { margin-left: 0; }
+  .sw > button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font: inherit; font-size: var(--fs-sm); font-weight: 600; color: inherit; background: rgba(0,0,0,.04); border: 1px solid rgba(0,0,0,.08); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+  .sw > button svg { width: 16px; height: 16px; flex: none; }
+  .sw .menu { display: none; position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px; background: #fff; color: #1C1C1A; border: 1px solid rgba(0,0,0,.08); border-radius: 16px; box-shadow: 0 16px 36px rgba(0,0,0,.14); padding: 8px; z-index: 50; }
+  .sw.open .menu { display: block; }
+  .sw .menu a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: inherit; font-weight: 600; font-size: var(--fs-body); white-space: nowrap; }
+  .sw .menu a:hover, .sw .menu a[aria-current] { background: #F4F3F0; }
+  .sw .menu img, .sw .menu .home { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+  .sw .menu .home { display: grid; place-items: center; background: #EFEAFD; color: #6F63E8; font-weight: 800; }
+  @media (max-width: 560px) { .sw > button { padding: 6px 10px; } .sw > button span { display: none; } }
+</style>
+<link rel="canonical" href="https://phocaive.com/bevillog/en/">
+<!-- hreflang:start -->
+<link rel="alternate" hreflang="ko" href="https://phocaive.com/bevillog/ko/">
+<link rel="alternate" hreflang="en" href="https://phocaive.com/bevillog/en/">
+<link rel="alternate" hreflang="ja" href="https://phocaive.com/bevillog/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://phocaive.com/bevillog/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://phocaive.com/bevillog/zh-Hant/">
+<link rel="alternate" hreflang="es-419" href="https://phocaive.com/bevillog/es-419/">
+<link rel="alternate" hreflang="x-default" href="https://phocaive.com/bevillog/">
+<!-- hreflang:end -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="포카이브">
+<meta property="og:title" content="BeViLLOG - BTS ARMY Record App">
+<meta property="og:description" content="BeViLLOG — a record-keeping app for BTS ARMY. Photocard collection, BTS tour spots (pilgrimage), concert history, media and movies: your life as ARMY, all in one place.">
+<meta property="og:url" content="https://phocaive.com/bevillog/en/">
+<meta property="og:image" content="https://phocaive.com/bevillog/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="es_LA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BeViLLOG - BTS ARMY Record App">
+<meta name="twitter:description" content="BeViLLOG — a record-keeping app for BTS ARMY. Photocard collection, BTS tour spots (pilgrimage), concert history, media and movies: your life as ARMY, all in one place.">
+<meta name="twitter:image" content="https://phocaive.com/bevillog/og.png">
+<meta name="google-play-app" content="app-id=com.phocaive">
+<meta name="apple-itunes-app" content="app-id=1624512192">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://phocaive.com/#org",
+   "name": "Phocaive",
+   "alternateName": "포카이브",
+   "url": "https://phocaive.com/",
+   "logo": "https://phocaive.com/image_Phocaive_Icon.png",
+   "email": "phocaive@gmail.com"
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://phocaive.com/bevillog/#app",
+   "name": "비빌로그",
+   "alternateName": [
+    "BeViLLOG",
+    "BeViLLOG - ARMY record app"
+   ],
+   "url": "https://phocaive.com/bevillog/",
+   "description": "비빌로그(BeViLLOG) — 아미를 위한 BTS 덕질 기록 앱. 포토카드(포카) 도감 · 방탄투어 성지순례 · 공연 관람 기록 · 미디어·영화 기록, 아미로서의 나의 기록을 한곳에.",
+   "disambiguatingDescription": "BeViLLOG — a record-keeping app for BTS ARMY. Photocard collection, BTS tour spots (pilgrimage), concert history, media and movies: your life as ARMY, all in one place.",
+   "applicationCategory": "EntertainmentApplication",
+   "operatingSystem": "Android, iOS",
+   "inLanguage": [
+    "ko",
+    "en",
+    "ja",
+    "zh-Hans",
+    "zh-Hant",
+    "es"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+   },
+   "installUrl": [
+    "https://play.google.com/store/apps/details?id=com.phocaive",
+    "https://apps.apple.com/app/id1624512192"
+   ],
+   "sameAs": [
+    "https://play.google.com/store/apps/details?id=com.phocaive",
+    "https://apps.apple.com/app/id1624512192"
+   ],
+   "image": "https://phocaive.com/bevillog/og.png",
+   "screenshot": "https://phocaive.com/bevillog/og.png",
+   "featureList": [
+    "포토카드 도감 · Photocard collection",
+    "방탄투어 성지순례 · BTS tour spots map",
+    "공연 관람 기록 · Concert & show history",
+    "미디어 · 영화 기록 · Media and movie log",
+    "아미로그 · ARMY log"
+   ],
+   "keywords": "BTS 앱, 아미 앱, 포카 관리, 포토카드 앱, 방탄 성지순례, BTS 성지, 공연 기록, ARMY app, BTS photocard app, BTS pilgrimage",
+   "publisher": {
+    "@id": "https://phocaive.com/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://phocaive.com/bevillog/",
+   "url": "https://phocaive.com/bevillog/",
+   "name": "비빌로그 BeViLLOG",
+   "about": {
+    "@id": "https://phocaive.com/bevillog/#app"
+   },
+   "isPartOf": {
+    "@id": "https://phocaive.com/#site"
+   },
+   "inLanguage": "ko"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="BeViLLOG"><img src="../icon.png" alt=""><img class="wm" src="../logo-color.svg" alt="BeViLLOG"></a>
+    <nav>
+      <a href="#photocard" data-i18n="navPhotocard">Photocards</a>
+      <a href="#tour" data-i18n="navTour">BTS Tour</a>
+      <a href="#shows" data-i18n="navShows">Shows</a>
+      <a href="#armylog" data-i18n="navArmyLog">ARMY Log</a>
+    </nav>
+    <div class="sw" id="appSwitch">
+      <button type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg><span data-i18n="swApps">Our apps</span></button>
+      <div class="menu">
+        <a href="../../"><span class="home" aria-hidden="true">P</span><span data-i18n="swHome">Phocaive home</span></a>
+        <a href="../../bevillog/" aria-current="page"><img src="../../bevillog/icon.png" alt=""><span data-i18n="swBev">BeViLLOG</span></a>
+        <a href="../../creakcreak/en/" data-lang-dir="../creakcreak/"><img src="../../creakcreak/icon.png" alt=""><span data-i18n="swCk">Creak Creak</span></a>
+      </div>
+    </div>
+    <label class="lang" aria-label="Language">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+      <select id="lang">
+        <option value="ko">한국어</option>
+        <option value="en" selected>English</option>
+        <option value="ja">日本語</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="zh-Hant">繁體中文</option>
+        <option value="es-419">Español</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge" data-i18n="badge">💜 I'm an n-year ARMY</span>
+      <h1 data-i18n="heroTitle">BeViLLOG</h1>
+      <img class="en wm" src="../logo-white.svg" alt="BeViLLOG">
+      <img class="wm-big" src="../logo-white.svg" alt="BeViLLOG">
+      <p class="lead" data-i18n="heroLead">From photocards to tours and shows — every ARMY moment, logged</p>
+      <p class="lead2" data-i18n="heroLead2">All those scattered BTS fan moments, saved with a single tap.<br>The more you log, the more your own ARMY Log comes to life.</p>
+      <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.phocaive" target="_blank" rel="noopener"><img src="../../image_googleplay-store-240.png" alt="">Google Play</a>
+        <a class="store" href="https://apps.apple.com/app/id1624512192" target="_blank" rel="noopener"><img src="../../image_appstore-240.png" alt="">App Store</a>
+      </div>
+    </div>
+    <div class="hero-phones" aria-hidden="true">
+      <div class="phone p2"><img data-shot="07" alt="" src="../shots/en/07.webp?v=20261114"></div>
+      <div class="phone p3"><img data-shot="15" alt="" src="../shots/en/15.webp?v=20261114"></div>
+      <div class="phone p1"><img data-shot="01" alt="" src="../shots/en/01.webp?v=20261114"></div>
+    </div>
+  </div>
+</div>
+
+<section id="photocard">
+  <div class="wrap feature">
+    <div class="text">
+      <span class="eyebrow"><span class="ico">🃏</span><span data-i18n="navPhotocard">Photocards</span></span>
+      <h2 data-i18n="pcTitle">No binder needed —<br>your photocard catalog, in your hand</h2>
+      <p data-i18n="pcBody">Browse photocards by album, DVD and merch, and log the ones you own with one tap. See at a glance how many you have and how full each album is.</p>
+      <ul class="points">
+        <li data-i18n="pc1">Collection progress for every album</li>
+        <li data-i18n="pc2">How many copies of each card you own</li>
+        <li data-i18n="pc3">Log many cards at once</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="phone"><img data-shot="01" alt="BeViLLOG - No binder needed — your photocard catalog, in your hand" loading="lazy" src="../shots/en/01.webp?v=20261114"></div>
+      <div class="phone low"><img data-shot="02" alt="" loading="lazy" src="../shots/en/02.webp?v=20261114"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tour" class="alt">
+  <div class="wrap feature rev">
+    <div class="text">
+      <span class="eyebrow"><span class="ico">🗺️</span><span data-i18n="navTour">BTS Tour</span></span>
+      <h2 data-i18n="tourTitle">Everywhere BTS has been,<br>a pilgrimage filled with your footsteps</h2>
+      <p data-i18n="tourBody">Find BTS spots on the map or by region, then save the day you visited and a proof shot. Filter by member to find them even faster.</p>
+      <ul class="points">
+        <li data-i18n="tour1">Map and spot lists by region</li>
+        <li data-i18n="tour2">Filter by member</li>
+        <li data-i18n="tour3">Visit date and proof shots</li>
+      </ul>
+    </div>
+    <div class="phones">
+      <div class="phone"><img data-shot="03" alt="BeViLLOG - Everywhere BTS has been, a pilgrimage filled with your footsteps" loading="lazy" src="../shots/en/03.webp?v=20261114"></div>
+      <div class="phone low"><img data-shot="06" alt="" loading="lazy" src="../shots/en/06.webp?v=20261114"></div>
+    </div>
+  </div>
+</section>
+
+<section id="shows">
+  <div class="wrap feature">
+    <div class="text">
+      <span class="eyebrow"><span class="ico">🎫</span><span data-i18n="navShows">Shows</span></span>
+      <h2 data-i18n="showTitle">The roar of that night,<br>kept forever in your digital ticket book</h2>
+      <p data-i18n="showBody">Add your seat, photos and a review for each concert, fan meeting or festival date, and your ticket book fills up. Your show report looks back on every stage you have shared.</p>
+      <ul class="points">
+        <li data-i18n="show1">Seat, photos and review for each date</li>
+        <li data-i18n="show2">A show report, year by year</li>
+        <li data-i18n="show3">Check off media and movies, too</li>
+      </ul>
+    </div>
+    <div class="phones three">
+      <div class="phone"><img data-shot="07" alt="BeViLLOG - The roar of that night, kept forever in your digital ticket book" loading="lazy" src="../shots/en/07.webp?v=20261114"></div>
+      <div class="phone"><img data-shot="08" alt="" loading="lazy" src="../shots/en/08.webp?v=20261114"></div>
+      <div class="phone"><img data-shot="09" alt="" loading="lazy" src="../shots/en/09.webp?v=20261114"></div>
+    </div>
+  </div>
+</section>
+
+<section id="armylog" class="brandband center">
+  <div class="wrap">
+    <div class="text">
+      <span class="eyebrow"><span class="ico">💜</span><span data-i18n="navArmyLog">ARMY Log</span></span>
+      <h2 data-i18n="alTitle">Your fan years, piled up one by one —<br>your own ARMY Log</h2>
+      <p data-i18n="alBody">We turn your photocard, tour and show records into 4 cards.<br>Save them as images or share them right away.</p>
+    </div>
+    <div class="phones three">
+      <div class="phone"><img data-shot="10" alt="BeViLLOG - Your fan years, piled up one by one — your own ARMY Log" loading="lazy" src="../shots/en/10.webp?v=20261114"></div>
+      <div class="phone"><img data-shot="11" alt="" loading="lazy" src="../shots/en/11.webp?v=20261114"></div>
+      <div class="phone"><img data-shot="12" alt="" loading="lazy" src="../shots/en/12.webp?v=20261114"></div>
+    </div>
+  </div>
+</section>
+
+<section id="community" class="center">
+  <div class="wrap">
+    <div class="text">
+      <span class="eyebrow"><span class="ico">🌌</span><span data-i18n="navCommunity">BeViLLOG records</span></span>
+      <h2 data-i18n="cmTitle">A giant purple universe<br>built together by ARMY worldwide</h2>
+      <p data-i18n="cmBody">See what BeVillers have logged together —<br>the most-loved photocards, the most-visited spots and the stages we shared.</p>
+    </div>
+    <div class="phones three">
+      <div class="phone"><img data-shot="15" alt="BeViLLOG - A giant purple universe built together by ARMY worldwide" loading="lazy" src="../shots/en/15.webp?v=20261114"></div>
+      <div class="phone"><img data-shot="16" alt="" loading="lazy" src="../shots/en/16.webp?v=20261114"></div>
+      <div class="phone"><img data-shot="17" alt="" loading="lazy" src="../shots/en/17.webp?v=20261114"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand"><img src="../icon.png" alt=""><img class="wm" src="../logo-color.svg" alt="BeViLLOG"></div>
+    <div class="flinks">
+      <a id="lnkTerms" target="_blank" rel="noopener" href="../terms/en.html" data-i18n="terms">Terms of Service</a>
+      <a id="lnkPrivacy" target="_blank" rel="noopener" href="../privacy/en.html" data-i18n="privacy">Privacy Policy</a>
+      <a class="ic" href="mailto:phocaive@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>phocaive@gmail.com</a>
+      <a class="ic" href="https://x.com/i/user/1429380615103602688" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg>@BeViLLOG</a>
+    </div>
+    <div data-i18n="unofficial">BeViLLOG is an unofficial, fan-made app.</div>
+    <div>© 2026 Phocaive</div>
+  </div>
+</footer>
+
+<script>
+const LANGS = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es-419'];
+// 언어별 주소(12-20): 이 파일이 원본. /<언어>/ 페이지는 ~/Phocaive_dev/scripts/homepage_lang_pages.mjs 가 이 파일로 다시 만든다 — 언어별 페이지는 손으로 고치지 말 것
+const BASE_LANG = null; // 기본 주소에 고정된 언어(null = 방문자 언어 자동)
+const ROOT = document.documentElement.dataset.root || '';
+const FIXED = document.documentElement.dataset.fixedLang || '';
+const T = {
+  ko: {
+    swApps: '다른 앱', swHome: 'Phocaive 홈', swBev: '비빌로그', swCk: '삐걱삐걱',
+    title: '비빌로그 BeViLLOG - BTS 아미 덕질 기록 앱',
+    desc: '비빌로그(BeViLLOG) — 아미를 위한 BTS 덕질 기록 앱. 포토카드(포카) 도감 · 방탄투어 성지순례 · 공연 관람 기록 · 미디어·영화 기록, 아미로서의 나의 기록을 한곳에.',
+    navPhotocard: '포토카드', navTour: '방탄투어', navShows: '관람기록', navArmyLog: '아미로그', navCommunity: '비빌로그 기록',
+    badge: '💜 나는 n년차 아미', heroTitle: '비빌로그',
+    heroLead: '포카부터 투어, 공연 관람까지 아미의 모든 순간을 기록해요',
+    heroLead2: '흩어져 있던 방탄 덕질의 순간을 체크 한 번으로 차곡차곡.<br>모일수록 나만의 아미로그가 완성돼요.',
+    pcTitle: '바인더 꺼낼 필요 없이<br>내 손안의 포카 도감',
+    pcBody: '앨범·DVD·굿즈별 포토카드를 한눈에 보고, 가진 카드는 탭 한 번으로 기록해요. 몇 장을 모았는지, 앨범을 얼마나 채웠는지 바로 보여요.',
+    pc1: '앨범별 수집률을 한눈에', pc2: '카드마다 가진 장수까지', pc3: '여러 장도 한 번에 기록',
+    tourTitle: '방탄이 머문 모든 곳,<br>내 발자취로 채우는 성지순례',
+    tourBody: '지도와 지역별 목록으로 방탄 성지를 찾아보고, 다녀온 날과 인증샷을 남겨요. 멤버별로 골라 보면 더 쉬워요.',
+    tour1: '지도와 지역별 성지 목록', tour2: '멤버별로 골라 보기', tour3: '방문한 날과 인증샷 기록',
+    showTitle: '그날의 뜨거운 함성,<br>디지털 티켓북에 영원히 간직',
+    showBody: '콘서트·팬미팅·페스티벌 회차마다 좌석, 사진, 후기를 남기면 티켓북이 채워져요. 공연 리포트로 지금까지 함께한 무대를 한눈에 돌아봐요.',
+    show1: '회차별 좌석·사진·후기', show2: '연도별 관람을 담은 공연 리포트', show3: '미디어·영화도 본 것부터 체크',
+    alTitle: '차곡차곡 쌓인 덕질의 시간,<br>나만의 아미로그 완성',
+    alBody: '포카·투어·관람 기록을 카드 4장으로 정리해 드려요.<br>이미지로 저장하거나 바로 공유해 보세요.',
+    cmTitle: '전 세계 아미들이 함께 만든<br>거대한 보라색 소우주',
+    cmBody: '비빌러들이 남긴 기록을 모아 함께 봐요.<br>가장 많이 모은 포카, 가장 많이 다녀간 성지, 함께한 무대까지.',
+    terms: '서비스 이용약관', privacy: '개인정보처리방침',
+    unofficial: '비빌로그는 팬이 만든 비공식 앱입니다.'
+  },
+  en: {
+    swApps: 'Our apps', swHome: 'Phocaive home', swBev: 'BeViLLOG', swCk: 'Creak Creak',
+    title: 'BeViLLOG - BTS ARMY Record App',
+    desc: 'BeViLLOG — a record-keeping app for BTS ARMY. Photocard collection, BTS tour spots (pilgrimage), concert history, media and movies: your life as ARMY, all in one place.',
+    navPhotocard: 'Photocards', navTour: 'BTS Tour', navShows: 'Shows', navArmyLog: 'ARMY Log', navCommunity: 'BeViLLOG records',
+    badge: '💜 I\'m an n-year ARMY', heroTitle: 'BeViLLOG',
+    heroLead: 'From photocards to tours and shows — every ARMY moment, logged',
+    heroLead2: 'All those scattered BTS fan moments, saved with a single tap.<br>The more you log, the more your own ARMY Log comes to life.',
+    pcTitle: 'No binder needed —<br>your photocard catalog, in your hand',
+    pcBody: 'Browse photocards by album, DVD and merch, and log the ones you own with one tap. See at a glance how many you have and how full each album is.',
+    pc1: 'Collection progress for every album', pc2: 'How many copies of each card you own', pc3: 'Log many cards at once',
+    tourTitle: 'Everywhere BTS has been,<br>a pilgrimage filled with your footsteps',
+    tourBody: 'Find BTS spots on the map or by region, then save the day you visited and a proof shot. Filter by member to find them even faster.',
+    tour1: 'Map and spot lists by region', tour2: 'Filter by member', tour3: 'Visit date and proof shots',
+    showTitle: 'The roar of that night,<br>kept forever in your digital ticket book',
+    showBody: 'Add your seat, photos and a review for each concert, fan meeting or festival date, and your ticket book fills up. Your show report looks back on every stage you have shared.',
+    show1: 'Seat, photos and review for each date', show2: 'A show report, year by year', show3: 'Check off media and movies, too',
+    alTitle: 'Your fan years, piled up one by one —<br>your own ARMY Log',
+    alBody: 'We turn your photocard, tour and show records into 4 cards.<br>Save them as images or share them right away.',
+    cmTitle: 'A giant purple universe<br>built together by ARMY worldwide',
+    cmBody: 'See what BeVillers have logged together —<br>the most-loved photocards, the most-visited spots and the stages we shared.',
+    terms: 'Terms of Service', privacy: 'Privacy Policy',
+    unofficial: 'BeViLLOG is an unofficial, fan-made app.'
+  },
+  ja: {
+    swApps: 'ほかのアプリ', swHome: 'Phocaive ホーム', swBev: 'BeViLLOG', swCk: 'Creak Creak',
+    title: 'ビビルログ(BeViLLOG) - BTS ARMYログ',
+    desc: 'BeViLLOG — トレカ・聖地巡礼・公演・映像。ARMYとしての私の記録をひとつに。',
+    navPhotocard: 'トレカ', navTour: '聖地巡礼', navShows: '観覧記録', navArmyLog: 'ARMYログ', navCommunity: 'BeViLLOGの記録',
+    badge: '💜 私はn年目のARMY', heroTitle: 'BeViLLOG',
+    heroLead: 'トレカから聖地巡礼、公演観覧まで。ARMYのすべての瞬間を記録',
+    heroLead2: 'バラバラだったBTSの推し活の瞬間を、タップひとつでコツコツと。<br>記録が増えるほど、私だけのARMYログができあがります。',
+    pcTitle: 'バインダーを出さなくても<br>手のひらのトレカ図鑑',
+    pcBody: 'アルバム・DVD・グッズ別のトレカをひと目で見て、持っているカードはタップひとつで記録。何枚集めたか、アルバムをどれだけ埋めたかがすぐ分かります。',
+    pc1: 'アルバムごとのコンプ率をひと目で', pc2: 'カードごとの所持枚数まで', pc3: '何枚でもまとめて記録',
+    tourTitle: 'BTSが訪れたすべての場所を、<br>わたしの足あとでめぐる聖地巡礼',
+    tourBody: '地図や地域別リストでBTSの聖地を探して、訪れた日と記念写真を残しましょう。メンバー別に絞り込めばもっと簡単。',
+    tour1: '地図と地域別の聖地リスト', tour2: 'メンバー別に絞り込み', tour3: '訪れた日と記念写真を記録',
+    showTitle: 'あの日の熱い歓声を、<br>デジタルチケットブックにずっと',
+    showBody: 'コンサート・ファンミーティング・フェスの公演ごとに座席・写真・感想を残せば、チケットブックが埋まっていきます。公演レポートでこれまでのステージを振り返りましょう。',
+    show1: '公演ごとの座席・写真・感想', show2: '年ごとの観覧をまとめた公演レポート', show3: '映像・映画も観たものからチェック',
+    alTitle: 'コツコツ積み重ねた推し活の時間、<br>わたしだけのARMYログが完成',
+    alBody: 'トレカ・聖地巡礼・観覧の記録をカード4枚にまとめます。<br>画像で保存したり、そのままシェアしたり。',
+    cmTitle: '世界中のARMYが一緒につくった<br>大きな紫の小宇宙',
+    cmBody: 'ビビラーみんなの記録を一緒に見てみよう。<br>いちばん集められたトレカ、いちばん訪れた聖地、一緒に過ごしたステージまで。',
+    terms: '利用規約', privacy: 'プライバシーポリシー',
+    unofficial: 'BeViLLOGはファンが作った非公式アプリです。'
+  },
+  'zh-Hans': {
+    swApps: '其他应用', swHome: 'Phocaive 首页', swBev: 'BeViLLOG', swCk: 'Creak Creak',
+    title: 'BeViLLOG - BTS ARMY Log',
+    desc: 'BeViLLOG —— 小卡 · 圣地巡礼 · 演出 · 综艺影像·电影，作为 ARMY 的我的记录，一站收藏。',
+    navPhotocard: '小卡', navTour: '圣地巡礼', navShows: '观演记录', navArmyLog: 'ARMY Log', navCommunity: 'BeViLLOG 记录',
+    badge: '💜 我是第 n 年的 ARMY', heroTitle: 'BeViLLOG',
+    heroLead: '从小卡到圣地巡礼、观演，记录 ARMY 的每一个瞬间',
+    heroLead2: '零散的追防弹瞬间，轻点一下就能一一收好。<br>记录越多，专属于你的 ARMY Log 就越完整。',
+    pcTitle: '不用翻收藏册，<br>掌心里的小卡图鉴',
+    pcBody: '按专辑、DVD、周边一览小卡，拥有的卡轻点一下就能记录。收了几张、专辑集齐了多少，一眼就能看到。',
+    pc1: '每张专辑的收集进度一目了然', pc2: '每张卡拥有几张也能记', pc3: '多张小卡一次记录',
+    tourTitle: '防弹停留过的每个地方，<br>用我的足迹填满圣地巡礼',
+    tourBody: '通过地图和地区列表寻找防弹圣地，记下到访日期和打卡照。按成员筛选，找起来更轻松。',
+    tour1: '地图与地区圣地列表', tour2: '按成员筛选', tour3: '记录到访日期和打卡照',
+    showTitle: '那天炽热的欢呼，<br>永远珍藏在数字票根本',
+    showBody: '为每场演唱会、粉丝见面会、音乐节记下座位、照片和观后感，票根册就会慢慢填满。用观演报告回顾一路走来的每一个舞台。',
+    show1: '每场的座位·照片·观后感', show2: '按年份整理的观演报告', show3: '综艺影像和电影也能打卡',
+    alTitle: '一点一滴累积的追星时光，<br>完成专属我的 ARMY Log',
+    alBody: '把小卡、巡礼和观演记录整理成 4 张卡片。<br>可以保存为图片，也可以直接分享。',
+    cmTitle: '全世界 ARMY 一起打造的<br>巨大紫色小宇宙',
+    cmBody: '一起看看 BeViller 们留下的记录吧：<br>最受欢迎的小卡、去的人最多的圣地，还有一起度过的舞台。',
+    terms: '服务条款', privacy: '隐私政策',
+    unofficial: 'BeViLLOG 是由粉丝制作的非官方应用。'
+  },
+  'zh-Hant': {
+    swApps: '其他應用程式', swHome: 'Phocaive 首頁', swBev: 'BeViLLOG', swCk: 'Creak Creak',
+    title: 'BeViLLOG - BTS ARMY Log',
+    desc: 'BeViLLOG —— 小卡 · 聖地巡禮 · 演出 · 媒體·電影，身為 ARMY 的我的紀錄，一次收進來。',
+    navPhotocard: '小卡', navTour: '聖地巡禮', navShows: '觀演紀錄', navArmyLog: 'ARMY Log', navCommunity: 'BeViLLOG 紀錄',
+    badge: '💜 我是第 n 年的 ARMY', heroTitle: 'BeViLLOG',
+    heroLead: '從小卡到聖地巡禮、觀演，記錄 ARMY 的每一個瞬間',
+    heroLead2: '散落各處的追防彈瞬間，輕點一下就能好好收藏。<br>紀錄越多，專屬於你的 ARMY Log 就越完整。',
+    pcTitle: '不用翻收藏冊，<br>掌心裡的小卡圖鑑',
+    pcBody: '依專輯、DVD、周邊一覽小卡，擁有的卡輕點一下就能紀錄。收了幾張、專輯集滿多少，一眼就看得到。',
+    pc1: '每張專輯的收集進度一目了然', pc2: '每張卡擁有幾張也能記', pc3: '多張小卡一次紀錄',
+    tourTitle: '防彈停留過的每個地方，<br>用我的足跡填滿聖地巡禮',
+    tourBody: '透過地圖和地區列表尋找防彈聖地，記下造訪日期和打卡照。依成員篩選，找起來更輕鬆。',
+    tour1: '地圖與地區聖地列表', tour2: '依成員篩選', tour3: '紀錄造訪日期和打卡照',
+    showTitle: '那天熾熱的歡呼，<br>永遠珍藏在數位票根本',
+    showBody: '為每場演唱會、粉絲見面會、音樂節記下座位、照片和心得，票根冊就會慢慢填滿。用觀演報告回顧一路走來的每一個舞台。',
+    show1: '每場的座位·照片·心得', show2: '依年份整理的觀演報告', show3: '媒體和電影也能打勾',
+    alTitle: '一點一滴累積的追星時光，<br>完成專屬我的 ARMY Log',
+    alBody: '把小卡、巡禮和觀演紀錄整理成 4 張卡片。<br>可以存成圖片，也可以直接分享。',
+    cmTitle: '全世界 ARMY 一起打造的<br>巨大紫色小宇宙',
+    cmBody: '一起看看 BeViller 們留下的紀錄吧：<br>最受歡迎的小卡、最多人去過的聖地，還有一起度過的舞台。',
+    terms: '服務條款', privacy: '隱私權政策',
+    unofficial: 'BeViLLOG 是由粉絲製作的非官方應用程式。'
+  },
+  'es-419': {
+    swApps: 'Otras apps', swHome: 'Inicio de Phocaive', swBev: 'BeViLLOG', swCk: 'Creak Creak',
+    title: 'BeViLLOG - BTS ARMY Log',
+    desc: 'BeViLLOG: photocards, Ruta BTS, conciertos, media y cine. Tu historia como ARMY en un solo lugar.',
+    navPhotocard: 'Photocards', navTour: 'Ruta BTS', navShows: 'Funciones', navArmyLog: 'ARMY Log', navCommunity: 'Registros BeViLLOG',
+    badge: '💜 Soy ARMY desde hace n años', heroTitle: 'BeViLLOG',
+    heroLead: 'De photocards a la Ruta BTS y los conciertos: guarda cada momento ARMY',
+    heroLead2: 'Esos momentos de fan de BTS que tenías dispersos, guardados con un solo toque.<br>Cuanto más registras, más se completa tu propio ARMY Log.',
+    pcTitle: 'Sin sacar el binder:<br>tu catálogo de photocards en la mano',
+    pcBody: 'Mira las photocards por álbum, DVD y merch, y registra las que tienes con un toque. Ve al instante cuántas juntaste y cuánto llevas de cada álbum.',
+    pc1: 'Tu avance en cada álbum', pc2: 'Cuántas copias tienes de cada carta', pc3: 'Registra varias a la vez',
+    tourTitle: 'Cada lugar donde estuvo BTS,<br>una ruta que llenas con tus pasos',
+    tourBody: 'Encuentra los lugares de BTS en el mapa o por región, y guarda el día de tu visita y tu foto. Filtra por miembro para encontrarlos más rápido.',
+    tour1: 'Mapa y lugares por región', tour2: 'Filtro por miembro', tour3: 'Fecha de visita y foto',
+    showTitle: 'El grito de esa noche,<br>para siempre en tu ticket book digital',
+    showBody: 'Agrega tu asiento, fotos y reseña de cada concierto, fanmeeting o festival, y tu ticket book se va llenando. Tu reporte de conciertos repasa cada escenario que compartiste.',
+    show1: 'Asiento, fotos y reseña por fecha', show2: 'Reporte de conciertos año por año', show3: 'Marca también media y cine',
+    alTitle: 'Tus años de fan, registro a registro:<br>tu propio ARMY Log',
+    alBody: 'Convertimos tus registros de photocards, Ruta BTS y funciones en 4 tarjetas.<br>Guárdalas como imagen o compártelas al momento.',
+    cmTitle: 'Un enorme universo morado<br>creado por ARMY de todo el mundo',
+    cmBody: 'Mira lo que registraron todos los BeVillers:<br>las photocards más queridas, los lugares más visitados y los escenarios que compartimos.',
+    terms: 'Términos del servicio', privacy: 'Política de privacidad',
+    unofficial: 'BeViLLOG es una app no oficial hecha por fans.'
+  }
+};
+
+function detectLang() {
+  if (LANGS.includes(FIXED)) return FIXED;
+  try {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (LANGS.includes(q)) return q;
+  } catch (e) {}
+  try {
+    const saved = localStorage.getItem('bevillog-lang');
+    if (LANGS.includes(saved)) return saved;
+  } catch (e) {}
+  const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for (const raw of prefs) {
+    const l = String(raw).toLowerCase();
+    if (l.startsWith('ko')) return 'ko';
+    if (l.startsWith('ja')) return 'ja';
+    if (l.startsWith('zh')) return /hant|tw|hk|mo/.test(l) ? 'zh-Hant' : 'zh-Hans';
+    if (l.startsWith('es')) return 'es-419';
+    if (l.startsWith('en')) return 'en';
+  }
+  return 'en';
+}
+
+function applyLang(lang) {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelector('meta[name="description"]').setAttribute('content', t.desc);
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const v = t[el.dataset.i18n];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.querySelectorAll('img[data-shot]').forEach(img => {
+    img.src = ROOT + 'shots/' + lang + '/' + img.dataset.shot + '.webp?v=20261114';
+  });
+  const seen = new Set();
+  document.querySelectorAll('img[data-shot]').forEach(img => {
+    if (img.closest('[aria-hidden="true"]')) return;
+    const sec = img.closest('section'), h = sec && sec.querySelector('h2');
+    if (seen.has(sec)) { img.alt = ''; return; }
+    seen.add(sec);
+    img.alt = (lang === 'ko' ? '비빌로그 BeViLLOG' : 'BeViLLOG') + (h ? ' - ' + h.innerText.replace(/\s+/g, ' ').trim() : '');
+  });
+  document.getElementById('lnkTerms').href = ROOT + 'terms/' + lang + '.html';
+  document.getElementById('lnkPrivacy').href = ROOT + 'privacy/' + lang + '.html';
+  document.querySelectorAll('a[data-lang-dir]').forEach(a => { a.href = ROOT + a.dataset.langDir + (lang === 'ko' ? '' : lang + '/'); });
+  document.getElementById('lang').value = lang;
+}
+
+const sel = document.getElementById('lang');
+sel.addEventListener('change', () => {
+  try { localStorage.setItem('bevillog-lang', sel.value); } catch (e) {}
+  location.href = (ROOT || './') + (sel.value === BASE_LANG ? '' : sel.value + '/');
+});
+// 다른 앱 바꾸기 열기 · 닫기(바깥 누르기 · Esc)
+(() => {
+  const sw = document.getElementById('appSwitch'), b = sw.querySelector('button');
+  const set = o => { sw.classList.toggle('open', o); b.setAttribute('aria-expanded', o); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!sw.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!sw.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+applyLang(detectLang());
+</script>
+</body>
+</html>

@@ -33,6 +33,10 @@ function initLang(T) {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       if (t[el.dataset.i18n] !== undefined) el.textContent = t[el.dataset.i18n];
     });
+    // 삐걱삐걱은 기본 주소 = 한국어 고정 → 다른 언어는 언어별 주소로
+    document.querySelectorAll('[data-lang-dir]').forEach(function (a) {
+      a.href = a.dataset.langDir + (lang === 'ko' ? '' : lang + '/');
+    });
     document.querySelectorAll('[data-lang-file]').forEach(function (a) {
       a.href = a.dataset.langFile + lang + '.html';
     });

@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://phocaive.com/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://phocaive.com/bevillog/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://phocaive.com/bevillog/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/bevillog/ko/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/bevillog/en/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/bevillog/ja/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/bevillog/zh-Hans/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/bevillog/zh-Hant/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/bevillog/es-419/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://phocaive.com/bevillog/privacy/en.html</loc></url>
   <url><loc>https://phocaive.com/bevillog/privacy/es-419.html</loc></url>
   <url><loc>https://phocaive.com/bevillog/privacy/ja.html</loc></url>
@@ -14,7 +20,12 @@
   <url><loc>https://phocaive.com/bevillog/terms/ko.html</loc></url>
   <url><loc>https://phocaive.com/bevillog/terms/zh-Hans.html</loc></url>
   <url><loc>https://phocaive.com/bevillog/terms/zh-Hant.html</loc></url>
-  <url><loc>https://phocaive.com/creakcreak/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://phocaive.com/creakcreak/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/creakcreak/en/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/creakcreak/ja/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/creakcreak/zh-Hans/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/creakcreak/zh-Hant/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://phocaive.com/creakcreak/es-419/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://phocaive.com/creakcreak/privacy/en.html</loc></url>
   <url><loc>https://phocaive.com/creakcreak/privacy/es-419.html</loc></url>
   <url><loc>https://phocaive.com/creakcreak/privacy/ja.html</loc></url>
