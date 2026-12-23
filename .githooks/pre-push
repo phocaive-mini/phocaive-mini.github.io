@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# 공개 전 검사(12-23) — 이 저장소는 push = 즉시 인터넷 공개. 비밀값 · 개인정보 · 실제 이름 · 사진 위치를 찾으면 멈춘다.
+# 이 맥에서 한 번: git config core.hooksPath .githooks · 허용 목록 = .publish-allow
+CHECK="$HOME/Phocaive_dev/scripts/publish_check.py"
+if [ ! -f "$CHECK" ]; then
+  echo "🛑 공개 전 검사 도구가 없어요: $CHECK — 확인 전엔 push 하지 않아요"; exit 1
+fi
+python3 "$CHECK" || exit 1
