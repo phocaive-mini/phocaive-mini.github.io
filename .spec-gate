@@ -1,0 +1,6 @@
+mode=web
+spec=_screen-spec.md
+watch=*.html
+watch=*.css
+watch=*.js
+watch=*.mjs

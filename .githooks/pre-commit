@@ -1,0 +1,2 @@
+#!/bin/sh
+python3 "$HOME/Phocaive_dev/scripts/spec_gate.py" || exit 1
