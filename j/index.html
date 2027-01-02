@@ -55,6 +55,8 @@
   .stores { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .store { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 14px; border-radius: 12px; background: var(--text); color: #fff; text-decoration: none; font-weight: 700; font-size: var(--fs-sm); }
   .store img { width: 20px; height: 20px; }
+  .store.soon { background: var(--fill); color: var(--sub); border: 1px solid var(--line); cursor: default; }
+  .store.soon img { opacity: .6; }
 
   footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: var(--fs-sm); color: var(--sub); }
   .flinks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 6px; }
@@ -100,7 +102,7 @@
         <div class="t" data-i18n="s1">앱 설치</div>
         <div class="stores">
           <a class="store" href="https://play.google.com/store/apps/details?id=com.phocaive.creakcreak" target="_blank" rel="noopener"><img src="../image_googleplay-store-240.png" alt="">Google Play</a>
-          <a class="store" href="https://apps.apple.com/app/id6841523501" target="_blank" rel="noopener"><img src="../image_appstore-240.png" alt="">App Store</a>
+          <span class="store soon"><img src="../image_appstore-240.png" alt=""><span data-i18n="iosSoon">아이폰 준비 중</span></span>
         </div>
       </li>
       <li>
@@ -135,7 +137,7 @@ const T = {
   ko: {
     title: '삐걱삐걱 모임 초대', name: '삐걱삐걱', heading: '모임 초대장',
     codeLabel: '초대 코드', copy: '복사', copied: '복사 완료',
-    s1: '앱 설치',
+    s1: '앱 설치', iosSoon: '아이폰 준비 중',
     s2: '로그인 → 「모임」 탭 → 「초대 코드 넣기」',
     s2d: '모임이 이미 있으면 「모임 만들기 / 참여」 안에',
     s3: '코드 6자리 입력 → 「확인」',
@@ -144,7 +146,7 @@ const T = {
   en: {
     title: 'Creak Creak club invite', name: 'Creak Creak', heading: 'You’re invited to a club',
     codeLabel: 'Invite code', copy: 'Copy', copied: 'Copied',
-    s1: 'Install the app',
+    s1: 'Install the app', iosSoon: 'iPhone soon',
     s2: 'Log in → “Club” tab → “Enter invite code”',
     s2d: 'Already in a club? It’s under “Create / join club”',
     s3: 'Enter the 6-character code → “OK”',
@@ -153,7 +155,7 @@ const T = {
   ja: {
     title: 'Creak Creak サークル招待', name: 'Creak Creak', heading: 'サークルへの招待',
     codeLabel: '招待コード', copy: 'コピー', copied: 'コピーしました',
-    s1: 'アプリをインストール',
+    s1: 'アプリをインストール', iosSoon: 'iPhone準備中',
     s2: 'ログイン →「サークル」タブ →「招待コードを入力」',
     s2d: 'すでにサークルがある場合は「サークルを作る / 参加」の中',
     s3: '6桁のコードを入力 →「OK」',
@@ -162,7 +164,7 @@ const T = {
   'zh-Hans': {
     title: 'Creak Creak 俱乐部邀请', name: 'Creak Creak', heading: '俱乐部邀请',
     codeLabel: '邀请码', copy: '复制', copied: '已复制',
-    s1: '安装应用',
+    s1: '安装应用', iosSoon: 'iPhone 准备中',
     s2: '登录 →「俱乐部」标签 →「输入邀请码」',
     s2d: '已加入俱乐部的话，在「创建 / 加入俱乐部」里',
     s3: '输入 6 位邀请码 →「确定」',
@@ -171,7 +173,7 @@ const T = {
   'zh-Hant': {
     title: 'Creak Creak 社團邀請', name: 'Creak Creak', heading: '社團邀請',
     codeLabel: '邀請碼', copy: '複製', copied: '已複製',
-    s1: '安裝 App',
+    s1: '安裝 App', iosSoon: 'iPhone 準備中',
     s2: '登入 →「社團」分頁 →「輸入邀請碼」',
     s2d: '已有社團的話，在「建立 / 加入社團」裡',
     s3: '輸入 6 位數邀請碼 →「確定」',
@@ -180,7 +182,7 @@ const T = {
   'es-419': {
     title: 'Invitación a un club de Creak Creak', name: 'Creak Creak', heading: 'Invitación a un club',
     codeLabel: 'Código de invitación', copy: 'Copiar', copied: 'Copiado',
-    s1: 'Instala la app',
+    s1: 'Instala la app', iosSoon: 'iPhone: pronto',
     s2: 'Inicia sesión → pestaña «Club» → «Ingresar código de invitación»',
     s2d: '¿Ya tienes club? Está en «Crear / unirme a un club»',
     s3: 'Código de 6 caracteres → «Aceptar»',
